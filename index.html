@@ -1,0 +1,4272 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)file:///Users/jeene/Downloads/Redrob_Signal_Prototype_3.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redrob Signal — Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Redrob Signal — Prototype_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --cream:        #F5F1EB;
+    --paper:        #FFFFFF;
+    --ink:          #1A1A1A;
+    --ink-soft:     #4A4A4A;
+    --ink-mute:     #8A8A8A;
+    --line:         #D8D2C8;
+    --line-soft:    #E8E2D8;
+    --accent:       #C8472D;
+    --accent-bg:    #FBEAE5;
+    --green:        #2E7D5A;
+    --green-bg:     #E6F1EB;
+    --amber:        #D88A2C;
+    --amber-bg:     #FFF6E0;
+    --dark:         #1F1F1F;
+    /* 희진 아이디어 화면 컬러 — 픽 영역 */
+    --purple:       #6B4FE8;
+    --purple-deep:  #1D1B3E;
+    --purple-soft:  #ECE7FF;
+    --gold:         #F2B441;
+    --gold-soft:    #FFF4D9;
+    --blue:         #2E5BBB;
+    --blue-soft:    #E8EFFF;
+    --font-display: "Fraunces", "Noto Sans KR", serif;
+    --font-body:    "Inter", "Noto Sans KR", -apple-system, sans-serif;
+    --font-ko:      "Noto Sans KR", "Inter", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+  html, body {
+    background: var(--cream);
+    font-family: var(--font-body);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ============= 페이지 레이아웃 ============= */
+  .stage {
+    min-height: 100vh;
+    display: flex;
+    gap: 32px;
+    padding: 24px 32px;
+    align-items: flex-start;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  .left-panel,
+  .right-panel {
+    flex: 0 0 300px;
+  }
+  .phone-stage {
+    flex: 1 1 auto;
+    min-width: 420px;
+  }
+
+  /* 좌측 안내 패널 */
+  .left-panel {
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
+
+  .left-panel::-webkit-scrollbar { width: 0; }
+
+  .brand {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+  .brand .sub {
+    color: var(--accent);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .brand-meta {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+  .brand-desc {
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin-top: 12px;
+    line-height: 1.5;
+    font-family: var(--font-ko);
+  }
+
+  .nav-list {
+    margin-top: 28px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+  .nav-list h4 {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--ink-mute);
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    border-radius: 6px;
+    margin-bottom: 2px;
+    transition: all 0.15s;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    font-family: var(--font-ko);
+  }
+  .nav-link:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .nav-link.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .nav-link .num {
+    font-family: var(--font-display);
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    min-width: 18px;
+  }
+  .nav-link.active .num { color: var(--amber); }
+  .nav-link .kor {
+    color: var(--ink-mute);
+    font-size: 11px;
+    margin-left: auto;
+  }
+  .nav-link.active .kor { color: rgba(255,255,255,0.5); }
+
+  .hint-box {
+    margin-top: 24px;
+    padding: 14px;
+    background: var(--amber-bg);
+    border-left: 2px solid var(--amber);
+    border-radius: 0 4px 4px 0;
+    font-size: 11px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    font-family: var(--font-ko);
+  }
+  .hint-box b { color: #B96900; font-size: 10px; letter-spacing: 0.4px; text-transform: uppercase; }
+
+  /* ============= 폰 (중앙) ============= */
+  .phone-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0;
+  }
+  .phone-frame {
+    width: 380px;
+    height: 780px;
+    background: #1A1A1A;
+    border-radius: 44px;
+    padding: 12px;
+    box-shadow:
+      0 0 0 2px #0a0a0a,
+      0 30px 80px rgba(0,0,0,0.18),
+      0 8px 24px rgba(0,0,0,0.06);
+    position: relative;
+  }
+  .phone-frame::before {
+    content: '';
+    position: absolute;
+    top: 22px; left: 50%;
+    transform: translateX(-50%);
+    width: 110px; height: 28px;
+    background: #0a0a0a;
+    border-radius: 14px;
+    z-index: 10;
+  }
+  .phone-screen {
+    background: var(--paper);
+    height: 100%;
+    border-radius: 32px;
+    overflow: hidden;
+    position: relative;
+  }
+  .phone-label {
+    margin-top: 22px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--ink-mute);
+    text-align: center;
+  }
+  .phone-label .no {
+    display: block;
+    font-style: normal;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-top: 4px;
+    font-family: var(--font-body);
+    font-weight: 700;
+  }
+
+  /* ============= 스크린 (앱 내부) ============= */
+  .screen {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: none;
+    flex-direction: column;
+    background: var(--paper);
+  }
+  .screen.active { display: flex; }
+  .screen::-webkit-scrollbar { width: 0; }
+
+  .statusbar {
+    flex-shrink: 0;
+    padding: 14px 24px 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .statusbar .indicators {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+    font-size: 9px;
+  }
+  .statusbar .batt {
+    width: 14px; height: 7px;
+    border: 1px solid var(--ink);
+    border-radius: 1.5px;
+    position: relative;
+  }
+  .statusbar .batt::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    background: var(--ink);
+    border-radius: 1px;
+  }
+
+  .scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 16px 90px 16px;
+  }
+  .scroll-area::-webkit-scrollbar { width: 0; }
+
+  .brand-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 4px 14px 4px;
+  }
+  .brand-row .logo {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .brand-row .logo span { color: var(--accent); font-style: italic; font-weight: 400;}
+  .brand-row .util {
+    display: flex; gap: 12px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+  .brand-row .util button {
+    background: none; border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+  }
+
+  /* 상단 배너 */
+  .top-banner {
+    background: linear-gradient(135deg, #E8DDD0, #F0EBE2);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin-bottom: 14px;
+  }
+
+  /* 종목 퀵 */
+  .sport-quick {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .sport-quick button {
+    flex: 1;
+    min-width: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 6px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: var(--font-body);
+    transition: all 0.15s;
+    color: var(--ink);
+  }
+  .sport-quick button:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .sport-quick button .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--ink-mute);
+    font-weight: 700;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 16px 4px 8px 4px;
+  }
+  .section-label .more {
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink-mute);
+    font-weight: 400;
+    font-size: 11px;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+  .section-label .more:hover { color: var(--accent); }
+
+  /* MY TEAM 카드 */
+  .myteam-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .myteam-card:hover { border-color: var(--ink); }
+  .myteam-card .logo-circle {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #C8472D, #8B2F1A);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .myteam-card .info { flex: 1; min-width: 0; }
+  .myteam-card .team {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .myteam-card .next {
+    font-size: 11px;
+    color: var(--ink-mute);
+  }
+  .myteam-card .chev {
+    color: var(--ink-mute);
+    font-size: 18px;
+  }
+
+  /* 오늘의 경기 */
+  .matches-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .matches-row .match-card { flex: 1; min-width: 0; }
+  .match-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .match-card:hover { border-color: var(--ink); }
+  .match-card .chip {
+    display: inline-block;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 2px 5px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    color: var(--paper);
+  }
+  .match-card .chip.end { background: var(--ink-mute); }
+  .match-card .chip.live { background: var(--accent); animation: pulse 1.5s infinite; }
+  .match-card .chip.next { background: var(--green); }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+  .match-card .score {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+    text-align: center;
+  }
+  .match-card .opp {
+    font-size: 10px;
+    color: var(--ink-mute);
+    text-align: center;
+  }
+
+  .pager {
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-mute);
+    padding: 4px 0;
+  }
+  .pager .arrow {
+    background: none; border: none; cursor: pointer; color: var(--ink-mute);
+    padding: 0 8px; font-size: 12px;
+  }
+
+  /* 뉴스 카드 (Model B) */
+  .news-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .news-card:hover { border-color: var(--ink); transform: translateY(-1px); }
+
+  .news-card .pub-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .news-card .pub-logo {
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .news-card .age { color: var(--ink-mute); font-weight: 400; margin-left: auto; }
+  .news-card .head {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 6px 0;
+  }
+  .news-card .exc {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    font-family: var(--font-ko);
+  }
+  .news-card .read {
+    text-align: right;
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--green);
+  }
+
+  .news-card.compact {
+    padding: 10px 14px;
+  }
+  .news-card.compact .head {
+    font-size: 13px;
+    margin: 4px 0 2px 0;
+  }
+  .news-card.compact .exc { font-size: 11px; }
+
+  /* event 배너 (다크 카드) */
+  .event-banner {
+    background: linear-gradient(135deg, #1F1F1F, #2A2A2A);
+    color: var(--paper);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    margin-top: 12px;
+    margin-bottom: 8px;
+    transition: all 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .event-banner::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, rgba(216,138,44,0.2), transparent);
+    border-radius: 50%;
+  }
+  .event-banner:hover { transform: translateY(-1px); }
+  .event-banner .tag {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--amber);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .event-banner .title {
+    font-family: var(--font-display);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  .event-banner .arrow {
+    font-size: 20px;
+    position: relative;
+  }
+
+  /* 분리선 */
+  .divider {
+    border-top: 1px dashed var(--line);
+    margin: 8px 4px;
+  }
+
+  /* ============= 탭바 ============= */
+  .tabbar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    display: flex;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    padding: 8px 0 22px 0;
+    z-index: 5;
+  }
+  .tabbar button {
+    flex: 1;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    color: var(--ink-mute);
+    font-family: var(--font-body);
+    transition: color 0.15s;
+  }
+  .tabbar button:hover { color: var(--ink); }
+  .tabbar button.active { color: var(--accent); }
+  .tabbar button .icon {
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+
+  /* ============= News 탭 ============= */
+  .highlight-card {
+    background: var(--dark);
+    color: var(--paper);
+    border-radius: 16px;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    margin-bottom: 14px;
+  }
+  .highlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(216,138,44,0.25), transparent 50%),
+      radial-gradient(circle at 20% 90%, rgba(200,71,45,0.2), transparent 50%);
+  }
+  .highlight-card > * { position: relative; }
+  .highlight-card .label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--amber);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .highlight-card .title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    margin-top: 6px;
+    line-height: 1.3;
+  }
+  .highlight-card .meta {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 8px;
+  }
+  .highlight-card .dots {
+    display: flex;
+    gap: 4px;
+    margin-top: 14px;
+  }
+  .highlight-card .dots span {
+    width: 4px; height: 4px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+  }
+  .highlight-card .dots span.on { background: var(--amber); width: 12px; border-radius: 2px; }
+
+  /* 카테고리 칩 */
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin: 4px -16px 14px -16px;
+    padding: 0 16px;
+    scrollbar-width: none;
+  }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    font-family: var(--font-body);
+  }
+  .chip:hover { border-color: var(--ink); }
+  .chip.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  /* 정렬 토글 */
+  .sort-toggle {
+    display: flex;
+    gap: 14px;
+    font-size: 11px;
+    margin-bottom: 12px;
+    padding: 0 4px;
+  }
+  .sort-toggle button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--ink-mute);
+    font-family: var(--font-body);
+    padding: 0;
+  }
+  .sort-toggle button.active {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* ============= News Detail ============= */
+  .detail-header {
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .detail-header .back {
+    background: none; border: none; cursor: pointer;
+    font-size: 14px; color: var(--ink-soft);
+    font-family: var(--font-body);
+  }
+  .detail-header .pub-link {
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 600;
+    cursor: pointer;
+    background: none; border: none;
+    font-family: var(--font-body);
+  }
+
+  .pub-image {
+    height: 180px;
+    background:
+      linear-gradient(rgba(0,0,0,0.05), rgba(0,0,0,0.05)),
+      url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="380" height="180" viewBox="0 0 380 180"><defs><pattern id="p" patternUnits="userSpaceOnUse" width="40" height="40"><circle cx="20" cy="20" r="1" fill="%23D8D2C8"/></pattern></defs><rect width="100%" height="100%" fill="%23F0EBE2"/><rect width="100%" height="100%" fill="url(%23p)"/></svg>');
+    background-size: cover;
+    background-position: center;
+    margin: 0 16px 14px 16px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-mute);
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+
+  .article-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 8px 4px 12px 4px;
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ink-mute);
+    padding: 0 4px;
+    margin-bottom: 14px;
+  }
+  .article-meta .pub-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .article-meta .pub-tag .dot {
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .excerpt-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--ink-mute);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 6px 4px;
+  }
+
+  .excerpt-box {
+    border-left: 3px solid var(--green);
+    padding: 4px 14px;
+    margin: 0 4px 16px 4px;
+  }
+  .excerpt-box p {
+    font-family: var(--font-display);
+    font-size: 15px;
+    line-height: 1.55;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+  .excerpt-box .note {
+    font-size: 10px;
+    color: var(--ink-mute);
+    margin-top: 6px;
+    font-style: normal;
+    font-family: var(--font-body);
+  }
+
+  .action-row {
+    display: flex;
+    gap: 6px;
+    margin: 0 4px 14px 4px;
+  }
+  .action-row button {
+    flex: 1;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 6px;
+    font-size: 11px;
+    cursor: pointer;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.15s;
+    font-family: var(--font-body);
+  }
+  .action-row button:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .action-row button.liked { color: var(--accent); border-color: var(--accent); background: var(--accent-bg); }
+
+  .read-cta {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    width: calc(100% - 8px);
+    margin: 0 4px;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: var(--font-body);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .read-cta:hover { background: #000; transform: translateY(-1px); }
+  .read-note {
+    text-align: center;
+    font-size: 10px;
+    color: var(--ink-mute);
+    margin-top: 6px;
+    margin-bottom: 14px;
+  }
+
+  /* 분리 경고 */
+  .no-pred {
+    margin: 12px 4px;
+    padding: 10px;
+    border-top: 1px dashed var(--accent);
+    border-bottom: 1px dashed var(--accent);
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    background: var(--accent-bg);
+  }
+
+  /* 댓글 */
+  .comments-section {
+    margin: 0 4px;
+  }
+  .comments-section h4 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .comment {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .comment:last-child { border-bottom: none; }
+  .comment .author {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .comment .author .time { color: var(--ink-mute); font-weight: 400; margin-left: 6px; }
+  .comment .text {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    font-family: var(--font-ko);
+  }
+  .comment-input {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--ink-mute);
+  }
+
+  /* ============= Browser Handoff (모달) ============= */
+  .handoff-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(20,20,20,0.55);
+    backdrop-filter: blur(2px);
+    z-index: 8;
+    display: none;
+    align-items: flex-end;
+    animation: fade-in 0.18s;
+  }
+  .handoff-overlay.active { display: flex; }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  .handoff-sheet {
+    background: var(--paper);
+    width: 100%;
+    border-radius: 24px 24px 0 0;
+    padding: 16px;
+    padding-bottom: 90px;
+    animation: slide-up 0.22s;
+  }
+  @keyframes slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .handoff-sheet .grabber {
+    width: 40px; height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    margin: 0 auto 16px auto;
+  }
+  .handoff-sheet .url-bar {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-family: 'Courier New', monospace;
+  }
+  .handoff-sheet .pub-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .handoff-sheet .pub-card .logo {
+    width: 36px; height: 36px;
+    background: var(--accent);
+    border-radius: 8px;
+    color: var(--paper);
+    font-weight: 700;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .handoff-sheet .pub-card .pub-name {
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .handoff-sheet h3 {
+    font-family: var(--font-display);
+    font-size: 17px;
+    line-height: 1.3;
+    margin-top: 12px;
+    font-weight: 600;
+  }
+  .handoff-sheet .leaving-note {
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+  .handoff-sheet .open-btn {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 16px;
+    font-family: var(--font-body);
+  }
+  .handoff-sheet .open-btn:hover { background: #000; }
+  .handoff-sheet .cancel {
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: center;
+    color: var(--ink-mute);
+    font-size: 12px;
+    padding: 12px;
+    cursor: pointer;
+    margin-top: 6px;
+    font-family: var(--font-body);
+  }
+
+  /* ============= Picks 탭 ============= */
+  .picks-header {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 12px;
+  }
+  .picks-header .stat {
+    text-align: center;
+  }
+  .picks-header .stat .lbl {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .picks-header .stat .val {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .picks-header .stat .val.accent { color: var(--accent); }
+
+  .challenge-card {
+    background: linear-gradient(135deg, #1F1F1F 0%, #2A2A2A 100%);
+    color: var(--paper);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .challenge-card::before {
+    content: '🏆';
+    position: absolute;
+    right: -10px;
+    bottom: -20px;
+    font-size: 80px;
+    opacity: 0.08;
+  }
+  .challenge-card .tag {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--amber);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .challenge-card .title {
+    font-family: var(--font-display);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  .challenge-card .meta {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 3px;
+  }
+
+  .subtabs {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+    margin: 0 4px 14px 4px;
+  }
+  .subtabs button {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 12px 0;
+    font-size: 13px;
+    color: var(--ink-mute);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    font-family: var(--font-body);
+    font-weight: 500;
+  }
+  .subtabs button.active {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+    font-weight: 700;
+  }
+
+  .pick-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pick-card:hover { border-color: var(--ink); }
+  .pick-card .meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 0.3px;
+  }
+  .pick-card .meta-row .timer {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .pick-card .q {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 8px 0;
+    line-height: 1.35;
+  }
+  .pick-card .opts {
+    display: flex;
+    gap: 6px;
+  }
+  .pick-card .opt {
+    flex: 1;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.15s;
+  }
+  .pick-card .opt:hover {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+  }
+  .pick-card .opt .odds {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .pick-card .opt.multi {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    justify-content: center;
+    font-weight: 600;
+  }
+  .pick-card .opt.multi:hover {
+    background: #000;
+  }
+
+  /* ============= Points 탭 ============= */
+  .points-hero {
+    padding: 18px 4px;
+    border-bottom: 1px solid var(--line-soft);
+    margin-bottom: 14px;
+  }
+  .points-hero .lbl {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--ink-mute);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .points-hero .val {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 4px;
+    line-height: 1;
+  }
+  .points-hero .val .unit {
+    font-size: 16px;
+    color: var(--accent);
+    margin-left: 4px;
+    vertical-align: top;
+  }
+
+  .points-tri {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 4px;
+    margin-bottom: 14px;
+  }
+  .points-tri .item .l {
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 0.3px;
+  }
+  .points-tri .item .v {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .draw-card {
+    background: linear-gradient(135deg, #1F1F1F, #2A2A2A);
+    color: var(--paper);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    margin-bottom: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .draw-card::before {
+    content: '🎴';
+    position: absolute;
+    right: -8px;
+    bottom: -20px;
+    font-size: 70px;
+    opacity: 0.1;
+  }
+  .draw-card .tag {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--amber);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .draw-card .title {
+    font-family: var(--font-display);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+  .draw-card .points-add {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 2px;
+  }
+  .draw-card .draw-btn {
+    background: var(--paper);
+    color: var(--ink);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font-body);
+    z-index: 1;
+  }
+
+  .util-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .util-card:hover { border-color: var(--ink); }
+  .util-card .title {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .util-card .sub {
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin-top: 2px;
+  }
+  .util-card .action {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .history-list { margin: 0 4px; }
+  .history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 12px;
+  }
+  .history-item:last-child { border-bottom: none; }
+  .history-item .desc { color: var(--ink-soft); }
+  .history-item .pts {
+    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: 13px;
+  }
+  .history-item .pts.gain { color: var(--green); }
+  .history-item .pts.bonus { color: var(--amber); }
+
+  /* ============= Rewards 탭 ============= */
+  .pan-banner {
+    background: var(--amber-bg);
+    border-left: 3px solid var(--amber);
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    cursor: pointer;
+  }
+  .pan-banner .info .title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #B96900;
+  }
+  .pan-banner .info .desc {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+    font-family: var(--font-ko);
+  }
+  .pan-banner .chev { color: #B96900; font-size: 18px; }
+
+  .partners-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .partner-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .partner-card:hover { border-color: var(--ink); }
+  .partner-card .pl {
+    width: 22px; height: 22px;
+    border-radius: 5px;
+    margin: 0 auto 6px auto;
+  }
+  .partner-card .name {
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .reward-history-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 6px;
+  }
+  .reward-history-card .top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .reward-history-card .tax {
+    font-size: 10px;
+    color: var(--ink-mute);
+    margin-top: 3px;
+  }
+  .reward-history-card .net {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+    margin-top: 3px;
+  }
+
+  /* ============= 희진 아이디어 — Picks Browse ============= */
+  .browse-hero {
+    background:
+      linear-gradient(135deg, #0F0E1F 0%, #1D1B3E 60%, #2A1F4A 100%);
+    color: var(--paper);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .browse-hero::before {
+    content: '';
+    position: absolute;
+    right: -30px; top: -20px;
+    width: 140px; height: 140px;
+    background:
+      radial-gradient(circle at 30% 40%, #F2B441 0%, #C8762E 35%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: 0.85;
+  }
+  .browse-hero::after {
+    content: '';
+    position: absolute;
+    right: -10px; top: -5px;
+    width: 110px; height: 110px;
+    background:
+      radial-gradient(circle at 35% 35%, #FFE6A8 0%, #F2B441 25%, #8B4A1E 60%, transparent 80%);
+    border-radius: 50%;
+    box-shadow:
+      inset -8px -8px 24px rgba(0,0,0,0.5),
+      inset 4px 4px 16px rgba(255,200,100,0.3);
+  }
+  .browse-hero .try-pill {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(6px);
+    color: var(--paper);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    z-index: 2;
+  }
+  .browse-hero > .content {
+    position: relative;
+    z-index: 1;
+  }
+  .browse-hero .label-sm {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .browse-hero .head {
+    font-family: var(--font-display);
+    font-size: 17px;
+    line-height: 1.25;
+    margin-top: 36px;
+    max-width: 70%;
+  }
+  .browse-hero .sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 4px;
+    max-width: 70%;
+  }
+
+  /* Browse 픽 카드 — 라인 게이지 */
+  .pick-card-line {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 8px;
+  }
+  .pick-card-line .top-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--ink-mute);
+  }
+  .pick-card-line .top-meta .timer { color: var(--accent); font-weight: 700; }
+  .pick-card-line .head-row {
+    display: flex;
+    gap: 10px;
+    margin: 8px 0 12px 0;
+  }
+  .pick-card-line .team-logo {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2A1F4A, #0F0E1F);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .pick-card-line .team-logo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 70%, rgba(242,180,65,0.4), transparent 60%);
+  }
+  .pick-card-line .title {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    flex: 1;
+  }
+  .line-opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    cursor: pointer;
+  }
+  .line-opt + .line-opt {
+    border-top: 1px solid var(--line-soft);
+  }
+  .line-opt .dot-icon {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--paper);
+  }
+  .line-opt .opt-body { flex: 1; min-width: 0; }
+  .line-opt .opt-name {
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .line-opt .opt-bar {
+    height: 3px;
+    background: var(--line-soft);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .line-opt .opt-bar .fill {
+    height: 100%;
+    border-radius: 2px;
+  }
+  .line-opt .opt-odds {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    min-width: 38px;
+    text-align: right;
+  }
+
+  .multi-pick-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 8px;
+  }
+  .multi-pick-card .opts-preview {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 0 12px 0;
+  }
+  .multi-pick-card .mini-avatar {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--paper);
+    margin-left: -8px;
+  }
+  .multi-pick-card .mini-avatar:first-child { margin-left: 0; }
+  .multi-pick-card .opts-count {
+    font-size: 11px;
+    color: var(--ink-mute);
+    font-weight: 500;
+  }
+  .make-pick-btn {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+
+  .rewards-toast {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    font-size: 12px;
+  }
+  .rewards-toast .gift-icon {
+    width: 16px; height: 16px;
+    color: var(--gold);
+    font-size: 14px;
+  }
+
+  /* ============= 희진 — My Picks ============= */
+  .winning-card {
+    background:
+      linear-gradient(135deg, #0F0E1F 0%, #1D1B3E 50%, #2A1F4A 100%);
+    color: var(--paper);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 12px 0 14px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .winning-card::before {
+    content: '';
+    position: absolute;
+    right: -10px; top: -10px;
+    width: 100px; height: 100px;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(107,79,232,0.6), transparent 60%);
+    border-radius: 50%;
+  }
+  .winning-card::after {
+    content: '';
+    position: absolute;
+    right: 20px; bottom: -10px;
+    width: 60px; height: 60px;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(242,180,65,0.4), transparent 70%);
+    border-radius: 50%;
+  }
+  .winning-card .lbl {
+    font-size: 11px;
+    color: rgba(255,255,255,0.65);
+    position: relative;
+    z-index: 1;
+  }
+  .winning-card .val {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .my-picks-stats {
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0;
+  }
+  .my-picks-stats .stat {
+    text-align: center;
+  }
+  .my-picks-stats .stat .l {
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 0.3px;
+  }
+  .my-picks-stats .stat .l .icon {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .my-picks-stats .stat .l .icon.active { background: var(--purple); }
+  .my-picks-stats .stat .l .icon.won { background: var(--green); }
+  .my-picks-stats .stat .l .icon.lost { background: var(--accent); }
+  .my-picks-stats .stat .v {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--cream);
+    border-radius: 10px;
+    margin: 4px 4px 12px 4px;
+  }
+  .filter-row button {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 7px 0;
+    font-size: 11px;
+    color: var(--ink-mute);
+    cursor: pointer;
+    border-radius: 7px;
+    font-family: var(--font-body);
+    transition: all 0.15s;
+  }
+  .filter-row button.active {
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  .my-pick-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 8px;
+  }
+  .my-pick-card .row1 {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--ink-mute);
+  }
+  .my-pick-card .row1 .pts {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .my-pick-card .head-row {
+    display: flex;
+    gap: 10px;
+    margin: 8px 0;
+  }
+  .my-pick-card .team-logo {
+    width: 32px; height: 32px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #2A1F4A, #0F0E1F);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .my-pick-card .team-logo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 70%, rgba(242,180,65,0.4), transparent 60%);
+  }
+  .my-pick-card .title {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    flex: 1;
+  }
+  .my-pick-card .selected {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    margin: 4px 0 10px 0;
+  }
+  .my-pick-card .selected .mini-logo {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .my-pick-card .reveal-btn {
+    background: var(--paper);
+    border: 1.5px solid var(--purple);
+    color: var(--purple);
+    width: 100%;
+    padding: 9px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font-body);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .my-pick-card .reveal-btn:hover { background: var(--purple-soft); }
+  .my-pick-card .result-row {
+    display: flex;
+    gap: 6px;
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 8px;
+    margin-top: 4px;
+  }
+  .my-pick-card .result-row .cell {
+    flex: 1;
+  }
+  .my-pick-card .result-row .cell .ll {
+    font-size: 9px;
+    color: var(--ink-mute);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .my-pick-card .result-row .cell .vv {
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .my-pick-card .result-row .cell.pending .vv { color: var(--amber); }
+
+  /* ============= 희진 — Rank ============= */
+  .rank-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .rank-card .badge-icon {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 10px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 22px;
+  }
+  .rank-card .badge-icon.weekly {
+    background: linear-gradient(135deg, #ECE7FF, #C8BFFF);
+  }
+  .rank-card .badge-icon.season {
+    background: linear-gradient(135deg, #FFE9B8, #F2B441);
+  }
+  .rank-card .week-info {
+    font-size: 10px;
+    color: var(--ink-mute);
+    text-align: left;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .rank-card .week-info .timer {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .rank-card .week-info .ended {
+    color: var(--ink-mute);
+    font-weight: 700;
+  }
+  .rank-card .ch-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .rank-card .ch-desc {
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin-top: 3px;
+  }
+  .rank-card .ch-info {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    border-top: 1px solid var(--line-soft);
+    margin-top: 10px;
+  }
+  .rank-card .ch-info .item .ll {
+    font-size: 9px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .rank-card .ch-info .item .vv {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .rank-card .ch-info .item .vv .ic {
+    font-size: 11px;
+    margin-right: 3px;
+  }
+  .rank-card .join-btn {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    width: 100%;
+    padding: 11px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    font-family: var(--font-body);
+    letter-spacing: 0.5px;
+  }
+  .rank-card .results-btn {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    width: 100%;
+    padding: 11px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    font-family: var(--font-body);
+  }
+
+  /* ============= 희진 — Points (보라 일러스트 카드) ============= */
+  .points-balance {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .points-balance .coin {
+    width: 36px; height: 36px;
+    background:
+      radial-gradient(circle at 35% 35%, #A3C8FF 0%, #4E7FD9 60%, #2E5BBB 100%);
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: inset -2px -2px 4px rgba(0,0,0,0.2);
+  }
+  .points-balance .info { flex: 1; }
+  .points-balance .l {
+    font-size: 10px;
+    color: var(--ink-mute);
+  }
+  .points-balance .v {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .points-3split {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 6px 12px 6px;
+    border-bottom: 1px solid var(--line-soft);
+    margin-bottom: 12px;
+  }
+  .points-3split .it .l {
+    font-size: 10px;
+    color: var(--ink-mute);
+  }
+  .points-3split .it .v {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .points-3split .it .v.gain { color: var(--green); }
+
+  .info-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background: var(--cream);
+    border-radius: 10px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+    cursor: pointer;
+  }
+  .info-link .info-i {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--ink-mute);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: var(--ink-mute);
+  }
+
+  /* Daily card draw 카드 (보라 일러스트) */
+  .draw-illust-card {
+    background: linear-gradient(180deg, #F2EEFE 0%, #E4DDFC 100%);
+    border-radius: 14px;
+    padding: 20px 16px;
+    text-align: center;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .draw-illust-card::before {
+    content: '';
+    position: absolute;
+    left: -20px; bottom: -20px;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, rgba(107,79,232,0.15), transparent 70%);
+    border-radius: 50%;
+  }
+  .draw-illust-card .illust {
+    width: 56px; height: 56px;
+    margin: 0 auto 10px auto;
+    position: relative;
+    z-index: 1;
+  }
+  .draw-illust-card .illust .card1,
+  .draw-illust-card .illust .card2 {
+    position: absolute;
+    width: 32px; height: 44px;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(107,79,232,0.3);
+  }
+  .draw-illust-card .illust .card1 {
+    left: 8px; top: 8px;
+    background: linear-gradient(135deg, #8B6FFF, #6B4FE8);
+    transform: rotate(-12deg);
+  }
+  .draw-illust-card .illust .card2 {
+    right: 8px; top: 4px;
+    background: linear-gradient(135deg, #B89EFF, #8B6FFF);
+    transform: rotate(8deg);
+  }
+  .draw-illust-card .title {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+  }
+  .draw-illust-card .sub {
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin-top: 3px;
+    position: relative;
+    z-index: 1;
+  }
+  .draw-illust-card .draw-btn-dark {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 8px 22px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 12px;
+    font-family: var(--font-body);
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Refer & Earn 카드 (보라 별 + ⓘ) */
+  .refer-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 8px;
+  }
+  .refer-card .head-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .refer-card .star-ico {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--purple-soft);
+    color: var(--purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .refer-card .label {
+    font-size: 13px;
+    font-weight: 700;
+    flex: 1;
+  }
+  .refer-card .sub {
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin: 2px 0 8px 30px;
+  }
+  .refer-card .code-box {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 30px;
+    font-size: 11px;
+  }
+  .refer-card .code-box .code {
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .refer-card .code-box .copy { color: var(--ink-mute); cursor: pointer; }
+
+  /* Reward box 카드 (파란) */
+  .reward-box-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .reward-box-card .left-side {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .reward-box-card .box-ico {
+    width: 24px; height: 24px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+  .reward-box-card .title {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .reward-box-card .sub {
+    font-size: 10px;
+    color: var(--ink-mute);
+  }
+  .reward-box-card .open-btn {
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+
+  /* History 항목 — 컬러 아이콘 */
+  .hist-day {
+    font-size: 11px;
+    color: var(--ink-mute);
+    font-weight: 600;
+    margin: 14px 4px 8px 4px;
+  }
+  .hist-item-iconed {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .hist-item-iconed:last-child { border-bottom: none; }
+  .hist-item-iconed .h-ico {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .hist-item-iconed .h-ico.trophy { background: var(--green-bg); color: var(--green); }
+  .hist-item-iconed .h-ico.box { background: var(--blue-soft); color: var(--blue); }
+  .hist-item-iconed .h-ico.card { background: var(--cream); color: var(--ink-mute); }
+  .hist-item-iconed .h-ico.medal { background: var(--ink); color: var(--gold); }
+  .hist-item-iconed .h-ico.star { background: var(--purple-soft); color: var(--purple); }
+  .hist-item-iconed .h-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .hist-item-iconed .h-title {
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .hist-item-iconed .h-desc {
+    font-size: 10px;
+    color: var(--ink-mute);
+    margin-top: 1px;
+  }
+  .hist-item-iconed .h-amt {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+  }
+
+  /* ============= 희진 — Rewards (최종 버전) ============= */
+  .rewards-balance-card {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .rewards-balance-card .head-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .rewards-balance-card .coin-gold {
+    width: 38px; height: 38px;
+    background:
+      radial-gradient(circle at 35% 35%, #FFE699 0%, #F2B441 50%, #C18B25 100%);
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow:
+      inset -2px -2px 4px rgba(0,0,0,0.2),
+      0 2px 6px rgba(242,180,65,0.3);
+    position: relative;
+  }
+  .rewards-balance-card .coin-gold::after {
+    content: '₹';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.8);
+    font-size: 16px;
+    font-weight: 700;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+  }
+  .rewards-balance-card .info { flex: 1; }
+  .rewards-balance-card .lbl {
+    font-size: 10px;
+    color: var(--ink-mute);
+  }
+  .rewards-balance-card .val {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .rewards-balance-card .tri {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0 0 0;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    margin-top: 12px;
+  }
+  .rewards-balance-card .tri .item .l {
+    font-size: 10px;
+    color: var(--ink-mute);
+  }
+  .rewards-balance-card .tri .item .v {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  /* Claim Rewards 섹션 */
+  .claim-section {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 14px;
+    margin-bottom: 12px;
+  }
+  .claim-section .head-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .claim-section .head-row .gift-ico {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+  }
+  .claim-section .head-row .text {
+    flex: 1;
+  }
+  .claim-section .head-row .text .t {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .claim-section .head-row .text .s {
+    font-size: 10px;
+    color: var(--ink-mute);
+  }
+  .claim-section .partners-row {
+    display: flex;
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .partner-tile {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    cursor: pointer;
+  }
+  .partner-tile .icon-square {
+    width: 100%;
+    aspect-ratio: 1;
+    min-height: 38px;
+    border-radius: 12px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--paper);
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  .partner-tile .icon-square.amazon { background: var(--ink); }
+  .partner-tile .icon-square.flipkart { background: #FFD700; color: var(--ink); }
+  .partner-tile .icon-square.swiggy { background: linear-gradient(135deg, #FC8019, #E36414); }
+  .partner-tile .icon-square.zepto { background: linear-gradient(135deg, #8E44AD, #5F259F); }
+  .partner-tile .icon-square.phonepe { background: linear-gradient(135deg, #6F2DA8, #5F259F); }
+  .partner-tile .pname {
+    font-size: 9px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .browse-more-btn {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+
+  /* Rewards 히스토리 토글 */
+  .rewards-tab-toggle {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--cream);
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  .rewards-tab-toggle button {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 8px 0;
+    font-size: 12px;
+    color: var(--ink-mute);
+    cursor: pointer;
+    border-radius: 7px;
+    font-family: var(--font-body);
+  }
+  .rewards-tab-toggle button.active {
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  .reward-hist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .reward-hist-item .rh-ico {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .reward-hist-item .rh-ico.trophy { background: var(--green-bg); color: var(--green); }
+  .reward-hist-item .rh-ico.star { background: var(--purple-soft); color: var(--purple); }
+  .reward-hist-item .rh-ico.medal { background: var(--ink); color: var(--gold); }
+  .reward-hist-item .rh-body { flex: 1; min-width: 0; }
+  .reward-hist-item .rh-title {
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .reward-hist-item .rh-desc {
+    font-size: 10px;
+    color: var(--ink-mute);
+    margin-top: 1px;
+  }
+  .reward-hist-item .rh-right {
+    text-align: right;
+  }
+  .reward-hist-item .rh-amt {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .reward-hist-item .rh-chip {
+    display: inline-block;
+    font-size: 8px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    background: var(--amber-bg);
+    color: #B96900;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 2px;
+  }
+  .reward-hist-item .rh-net {
+    font-size: 10px;
+    color: var(--green);
+    margin-top: 2px;
+  }
+
+  /* ============= Hybrid 구조 — Signal Brief & AI Synthesis ============= */
+
+  /* Signal Brief 배지 (브랜드 leading, "AI Summary" 대체) */
+  .signal-brief-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(135deg, #1A1A1A, #2A1F4A);
+    color: #FFF;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+  .signal-brief-badge::before {
+    content: '◆';
+    color: var(--amber);
+    font-size: 8px;
+  }
+  .signal-brief-badge.cricket::before { color: #4A9EFF; }
+  .signal-brief-badge.entertainment {
+    background: linear-gradient(135deg, #D88A2C, #B96900);
+  }
+  .signal-brief-badge.entertainment::before { content: '★'; color: #FFE599; }
+
+  /* AI Synthesis 본문 영역 — 다단락 prose */
+  .synthesis-body {
+    padding: 0 4px;
+  }
+  .synthesis-body p {
+    font-family: var(--font-ko);
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .synthesis-body p:first-of-type {
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.55;
+  }
+  .synthesis-body p:first-of-type::first-line {
+    font-weight: 600;
+  }
+
+  /* Sources 카드 — Hybrid 구조의 핵심: attribution 강화 */
+  .sources-block {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 14px;
+    margin: 16px 4px;
+  }
+  .sources-block .sb-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .sources-block .sb-title {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--ink);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .sources-block .sb-count {
+    font-size: 10px;
+    color: var(--ink-mute);
+    font-weight: 500;
+  }
+  .sources-block .sb-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .source-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 8px;
+    background: var(--paper);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .source-item:hover {
+    background: #FAFAFA;
+    transform: translateX(2px);
+  }
+  .source-item .src-logo {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFF;
+    font-weight: 700;
+    font-size: 11px;
+  }
+  .source-item .src-body {
+    flex: 1;
+    min-width: 0;
+  }
+  .source-item .src-pub {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 1px;
+  }
+  .source-item .src-headline {
+    font-size: 10.5px;
+    color: var(--ink-mute);
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: var(--font-ko);
+  }
+  .source-item .src-arrow {
+    font-size: 13px;
+    color: var(--green);
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+  .sources-block .sb-foot {
+    font-size: 10px;
+    color: var(--ink-mute);
+    text-align: center;
+    margin-top: 10px;
+    line-height: 1.5;
+    font-family: var(--font-ko);
+  }
+
+  /* ============= Related Poll (Section 4.2 — 권고 디자인) ============= */
+  .related-poll {
+    background:
+      linear-gradient(135deg, #1D1B3E 0%, #2A1F4A 60%, #3A2658 100%);
+    color: var(--paper);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 16px 4px 8px 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .related-poll::before {
+    content: '';
+    position: absolute;
+    right: -30px; top: -30px;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle, rgba(107,79,232,0.3), transparent 70%);
+    border-radius: 50%;
+  }
+  .related-poll > * { position: relative; z-index: 1; }
+  .related-poll .rp-label {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--amber);
+    font-weight: 700;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .related-poll .rp-label::before {
+    content: '◉';
+    font-size: 10px;
+  }
+  .related-poll .rp-q {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 8px 0 14px 0;
+  }
+  .related-poll .rp-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .related-poll .rp-opt {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .related-poll .rp-opt:hover {
+    background: rgba(255,255,255,0.14);
+    transform: translateX(2px);
+  }
+  .related-poll .rp-opt .rp-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: rgba(107,79,232,0.25);
+    border-radius: 10px;
+  }
+  .related-poll .rp-opt .rp-name {
+    font-size: 12px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+  }
+  .related-poll .rp-opt .rp-pct {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--amber);
+    position: relative;
+    z-index: 1;
+  }
+  .related-poll .rp-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    font-size: 10px;
+    color: rgba(255,255,255,0.55);
+  }
+  .related-poll .rp-meta .participants {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .related-poll .rp-cta {
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .related-poll-note {
+    font-size: 10px;
+    color: var(--ink-mute);
+    text-align: center;
+    margin: 4px 4px 10px 4px;
+    font-family: var(--font-ko);
+  }
+
+  /* Related Poll - 작은 버전 (피드 내 inline) */
+  .related-poll-mini {
+    background:
+      linear-gradient(135deg, #1D1B3E 0%, #2A1F4A 100%);
+    color: var(--paper);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 8px 0;
+    cursor: pointer;
+  }
+  .related-poll-mini .rpm-label {
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--amber);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .related-poll-mini .rpm-q {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 3px;
+  }
+  .related-poll-mini .rpm-tap {
+    font-size: 10px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+  }
+
+  /* Entertainment 카드 = Model B 스타일 유지 (구분) */
+  .news-card.entertainment-card {
+    background: linear-gradient(180deg, #FFF6E0 0%, #FFFFFF 30%);
+    border-color: #F0DCB0;
+  }
+
+  /* Sources 라벨 / Related Articles 라벨 차이 시각화 */
+  .feed-foot {
+    text-align: center;
+    font-size: 10px;
+    color: var(--ink-mute);
+    padding: 8px 0;
+    font-family: var(--font-ko);
+  }
+
+  /* ============= Notifications ============= */
+  .notif-toggle {
+    display: flex;
+    gap: 4px;
+    margin: 4px 4px 14px 4px;
+  }
+  .notif-toggle button {
+    flex: 1;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .notif-toggle button.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .notif-item {
+    background: var(--paper);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 6px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .notif-item:hover { border-color: var(--ink); }
+  .notif-item.read { opacity: 0.55; }
+  .notif-item .dot-color {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+  .notif-item .dot-color.news { background: var(--accent); }
+  .notif-item .dot-color.pick { background: var(--green); }
+  .notif-item .dot-color.match { background: var(--amber); }
+  .notif-item .dot-color.read-dot { background: var(--line); }
+  .notif-item .body { flex: 1; min-width: 0; }
+  .notif-item .body .head {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .notif-item .body .text {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 2px;
+    font-family: var(--font-ko);
+  }
+  .notif-item .time {
+    font-size: 10px;
+    color: var(--ink-mute);
+    flex-shrink: 0;
+  }
+
+  /* ============= 우측 패널 - 디자인 노트 ============= */
+  .right-panel {
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
+  .right-panel::-webkit-scrollbar { width: 0; }
+  .note-block {
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--line);
+  }
+  .note-block.warn { border-left-color: var(--amber); background: var(--amber-bg); }
+  .note-block.bad { border-left-color: var(--accent); background: var(--accent-bg); }
+  .note-block h5 {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--ink);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .note-block.warn h5 { color: #B96900; }
+  .note-block.bad h5 { color: var(--accent); }
+  .note-block p {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    font-family: var(--font-ko);
+  }
+  .note-block p + p { margin-top: 6px; }
+  .note-screen { display: none; }
+  .note-screen.active { display: block; }
+
+  .right-title {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-style: italic;
+    color: var(--ink-mute);
+    letter-spacing: 0.3px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* 화면 좁을 때 */
+  @media (max-width: 1100px) {
+    .stage { grid-template-columns: 260px 1fr 260px; gap: 16px; padding: 16px; }
+  }
+  @media (max-width: 900px) {
+    .stage { grid-template-columns: 1fr; }
+    .left-panel, .right-panel { position: static; max-height: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- ============================================
+       LEFT: 네비게이션
+       ============================================ -->
+  <aside class="left-panel">
+    <div class="brand">Redrob <span class="sub">Signal</span></div>
+    <div class="brand-meta">Hybrid · Prototype</div>
+    <p class="brand-desc">
+      클릭 가능한 인터랙티브 프로토타입입니다.<br>
+      좌측 메뉴 또는 앱 안의 요소를 클릭해서<br>
+      화면 전환을 확인하세요.
+    </p>
+
+    <nav class="nav-list">
+      <h4>화면 (Screens)</h4>
+      <button class="nav-link" data-screen="home">
+        <span class="num">01</span> Home <span class="kor">홈</span>
+      </button>
+      <button class="nav-link" data-screen="news">
+        <span class="num">02</span> News <span class="kor">뉴스</span>
+      </button>
+      <button class="nav-link" data-screen="detail">
+        <span class="num">03</span> News Detail <span class="kor">뉴스 상세</span>
+      </button>
+      <button class="nav-link" data-screen="picks">
+        <span class="num">04</span> Picks <span class="kor">픽</span>
+      </button>
+      <button class="nav-link active" data-screen="points">
+        <span class="num">05</span> Points <span class="kor">포인트</span>
+      </button>
+      <button class="nav-link" data-screen="rewards">
+        <span class="num">06</span> Rewards <span class="kor">리워드</span>
+      </button>
+      <button class="nav-link" data-screen="notif">
+        <span class="num">07</span> Notifications <span class="kor">알림</span>
+      </button>
+    </nav>
+
+    <div class="hint-box">
+      <b>💡 Try this</b><br>
+      • 홈에서 종목 버튼 (Cricket · Football · Entertainment) 클릭<br>
+      • 뉴스 카드 → 상세 → Sources 카드의 source 클릭 → 핸드오프 시트<br>
+      • 뉴스 상세 하단의 <b>Related Poll</b> 클릭<br>
+      • 하단 탭바로 이동<br>
+      • 뉴스 카드의 ♡ (좋아요) 토글
+    </div>
+
+    <div class="hint-box" style="background: var(--accent-bg); border-left-color: var(--accent);">
+      <b style="color: var(--accent);">법률 검토 반영 (Hybrid 구조)</b><br>
+      • <b>Sports</b> = Model A (AI Synthesis, 3+ sources)<br>
+      • <b>Entertainment</b> = Model B (Outlink)<br>
+      • "AI Summary" → <b>"Signal Brief"</b> brand-led naming<br>
+      • <b>Related Poll</b> 부활 — 뉴스↔픽 함께 배치 OK<br>
+      • "Predict" 명칭은 사용 안 함 (PROGA 2025)<br>
+      • Sources 영역 강화 (3 publisher logo + outlink)
+    </div>
+  </aside>
+
+  <!-- ============================================
+       CENTER: 폰
+       ============================================ -->
+  <div class="phone-stage">
+    <div class="phone-frame">
+      <div class="phone-screen">
+
+        <!-- ===== Handoff Overlay (모달) ===== -->
+        <div class="handoff-overlay" id="handoff">
+          <div class="handoff-sheet">
+            <div class="grabber"></div>
+            <div class="url-bar">
+              🔒  espncricinfo.com/article/rohit-sharma-eng...
+              <span style="margin-left: auto;">↗</span>
+            </div>
+            <div class="pub-card">
+              <div class="logo">ESPN</div>
+              <div>
+                <div class="pub-name">ESPN Cricinfo</div>
+                <div style="font-size: 10px; color: var(--ink-mute);">cricinfo.com</div>
+              </div>
+            </div>
+            <h3>Rohit Sharma set to return for England ODIs after hamstring recovery</h3>
+            <p class="leaving-note">
+              Redrob Signal을 나가 ESPN Cricinfo 웹사이트에서 전문을 읽습니다.
+              브라우저로 이동하시겠어요?
+            </p>
+            <button class="open-btn" onclick="closeHandoff()">Open in browser ↗</button>
+            <button class="cancel" onclick="closeHandoff()">앱에 머무르기</button>
+          </div>
+        </div>
+
+        <!-- ============= 01. HOME ============= -->
+        <section class="screen" id="screen-home">
+          <div class="statusbar">
+            <span>9:41</span>
+            <div class="indicators">
+              <span>●●●</span>
+              <span class="batt"></span>
+            </div>
+          </div>
+          <div class="scroll-area">
+            <div class="brand-row">
+              <div class="logo">Redrob <span>Signal</span></div>
+              <div class="util">
+                <button title="검색">🔍</button>
+                <button onclick="goTo(&#39;notif&#39;)" title="알림">🔔</button>
+                <button title="프로필">👤</button>
+              </div>
+            </div>
+
+            <div class="top-banner">상단 배너 (운영 정책 검토 후 결정)</div>
+
+            <div class="sport-quick">
+              <button onclick="goToNewsCategory(&#39;cricket&#39;)">
+                <span class="dot" style="background: #C8472D;"></span>Cricket
+              </button>
+              <button onclick="goToNewsCategory(&#39;football&#39;)">
+                <span class="dot" style="background: #2E5BBB;"></span>Football
+              </button>
+              <button onclick="goToNewsCategory(&#39;entertain&#39;)">
+                <span class="dot" style="background: #D88A2C;"></span>Entertainment
+              </button>
+            </div>
+
+            <div class="section-label">MY TEAM</div>
+            <div class="myteam-card" onclick="goToNewsCategory(&#39;cricket&#39;)">
+              <div class="logo-circle">MI</div>
+              <div class="info">
+                <div class="team">Mumbai Indians</div>
+                <div class="next">Next: vs SRH · Feb 16 · 1PM</div>
+              </div>
+              <span class="chev">›</span>
+            </div>
+
+            <div class="section-label">
+              <span>오늘의 경기</span>
+              <span>
+                <button class="more">‹</button> 1/3 <button class="more">›</button>
+              </span>
+            </div>
+            <div class="matches-row">
+              <div class="match-card">
+                <span class="chip end">종료</span>
+                <div class="score">1 - 0</div>
+                <div class="opp">MI vs SRH</div>
+              </div>
+              <div class="match-card">
+                <span class="chip live">Live</span>
+                <div class="score">2 - 1</div>
+                <div class="opp">MI vs KKR</div>
+              </div>
+              <div class="match-card">
+                <span class="chip next">예정</span>
+                <div class="score" style="font-size: 11px; padding: 4px 0;">8:00 PM</div>
+                <div class="opp">MI vs RCB</div>
+              </div>
+            </div>
+
+            <div class="section-label">
+              <span>오늘의 뉴스</span>
+              <button class="more" onclick="goTo(&#39;news&#39;)">전체보기 →</button>
+            </div>
+
+            <div class="news-card" onclick="goTo(&#39;detail&#39;)">
+              <div class="pub-row">
+                <span class="signal-brief-badge cricket">Signal Brief</span>
+                <span class="age">3 sources · 2h</span>
+              </div>
+              <div class="head">Rohit Sharma set to return for England ODIs after recovery</div>
+              <div class="exc">India captain expected in squad; BCCI committee meets Friday.</div>
+              <div class="read">Tap to read →</div>
+            </div>
+
+            <!-- Related Poll mini (법률 검토 4.1 권고 — HOME에도 함께 배치 OK) -->
+            <div class="related-poll-mini" onclick="goTo(&#39;detail&#39;)">
+              <div class="rpm-label">◉ Related Poll</div>
+              <div class="rpm-q">Will Rohit score 50+ in 1st ODI?</div>
+              <div class="rpm-tap">Yes 64% · No 36% — tap to view article</div>
+            </div>
+
+            <div class="news-card compact" onclick="goTo(&#39;detail&#39;)">
+              <div class="pub-row">
+                <span class="signal-brief-badge">Signal Brief</span>
+                <span class="age">2 sources · 5h</span>
+              </div>
+              <div class="head">PKL S13: Pardeep Narwal returns to Patna Pirates</div>
+              <div class="exc">Star raider sealed with ₹1.7cr deal in auction.</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="event-banner" onclick="goTo(&#39;picks&#39;)">
+              <div>
+                <div class="tag">🏆 Event</div>
+                <div class="title">이번 주 챌린지 — Weekly Challenge</div>
+              </div>
+              <span class="arrow">→</span>
+            </div>
+          </div>
+          <nav class="tabbar">
+            <button class="active" onclick="goTo(&#39;home&#39;)"><span class="icon">⌂</span>HOME</button>
+            <button onclick="goTo(&#39;news&#39;)"><span class="icon">▤</span>News</button>
+            <button onclick="goTo(&#39;picks&#39;)"><span class="icon">◎</span>Picks</button>
+            <button onclick="goTo(&#39;points&#39;)"><span class="icon">◇</span>Points</button>
+            <button onclick="goTo(&#39;rewards&#39;)"><span class="icon">▣</span>Rewards</button>
+          </nav>
+        </section>
+
+        <!-- ============= 02. News ============= -->
+        <section class="screen" id="screen-news">
+          <div class="statusbar">
+            <span>9:42</span>
+            <div class="indicators"><span>●●●</span><span class="batt"></span></div>
+          </div>
+          <div class="scroll-area">
+            <div class="brand-row">
+              <div class="logo">Redrob <span>Signal</span></div>
+              <div class="util">
+                <button>🔍</button>
+                <button onclick="goTo(&#39;notif&#39;)">🔔</button>
+              </div>
+            </div>
+
+            <div class="highlight-card">
+              <div class="label">📰 Top 10 highlights</div>
+              <div class="title">이번 주 가장 많이 본 기사 — 자동 롤링</div>
+              <div class="meta">크리켓 · 축구 · 카바디 · 엔터테인먼트</div>
+              <div class="dots">
+                <span class="on"></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="chip-row" id="news-chips">
+              <button class="chip active" data-cat="all">All</button>
+              <button class="chip" data-cat="cricket">Cricket</button>
+              <button class="chip" data-cat="football">Football</button>
+              <button class="chip" data-cat="kabaddi">Kabaddi</button>
+              <button class="chip" data-cat="entertain">Entertainment</button>
+              <button class="chip" data-cat="myteam">My Team</button>
+            </div>
+
+            <div class="sort-toggle">
+              <button class="active">최신순 ▼</button>
+              <button>조회많은순</button>
+            </div>
+
+            <div id="news-list">
+              <div class="news-card" data-cat="cricket" onclick="goTo(&#39;detail&#39;)">
+                <div class="pub-row">
+                  <span class="signal-brief-badge cricket">Signal Brief</span>
+                  <span class="age">3 sources · 2h · <button onclick="event.stopPropagation(); toggleLike(this)" style="border:none;background:none;cursor:pointer;font-size:13px;color:inherit;padding:0 2px;">♡</button></span>
+                </div>
+                <div class="head">Rohit Sharma set to return for England ODIs</div>
+                <div class="exc">India captain expected in squad after recovery; BCCI selection committee meets this Friday to finalise the squad.</div>
+                <div class="read">Tap to read →</div>
+              </div>
+
+              <div class="news-card" data-cat="kabaddi" onclick="goTo(&#39;detail&#39;)">
+                <div class="pub-row">
+                  <span class="signal-brief-badge">Signal Brief</span>
+                  <span class="age">2 sources · 5h · <button onclick="event.stopPropagation(); toggleLike(this)" style="border:none;background:none;cursor:pointer;font-size:13px;color:inherit;padding:0 2px;">♡</button></span>
+                </div>
+                <div class="head">PKL S13: Pardeep Narwal returns to Patna Pirates</div>
+                <div class="exc">Star raider sealed with ₹1.7cr deal in auction; Patna eyes title push after three-season drought.</div>
+                <div class="read">Tap to read →</div>
+              </div>
+
+              <!-- Entertainment 카드 — Model B 방식 (Section 5.1 권고) -->
+              <div class="news-card entertainment-card" data-cat="entertain" onclick="openHandoff()">
+                <div class="pub-row">
+                  <span class="pub-logo" style="background: #D88A2C;"></span>
+                  <span>Box Office India</span>
+                  <span class="age">1h · <button onclick="event.stopPropagation(); toggleLike(this)" style="border:none;background:none;cursor:pointer;font-size:13px;color:inherit;padding:0 2px;">♡</button></span>
+                </div>
+                <div class="head">Pushpa 2 crosses ₹1,800cr globally in week 2</div>
+                <div class="exc">Continues record-breaking run across markets...</div>
+                <div class="read">Read on Box Office India ↗</div>
+              </div>
+
+              <div class="news-card" data-cat="football" onclick="goTo(&#39;detail&#39;)">
+                <div class="pub-row">
+                  <span class="signal-brief-badge">Signal Brief</span>
+                  <span class="age">3 sources · 3h · <button onclick="event.stopPropagation(); toggleLike(this)" style="border:none;background:none;cursor:pointer;font-size:13px;color:inherit;padding:0 2px;">♡</button></span>
+                </div>
+                <div class="head">ISL: Mumbai City FC reach final after extra-time winner</div>
+                <div class="exc">Late goal sends MCFC into the final; opponent to be decided in tomorrow's second leg.</div>
+                <div class="read">Tap to read →</div>
+              </div>
+
+              <div class="news-card" data-cat="cricket" onclick="goTo(&#39;detail&#39;)">
+                <div class="pub-row">
+                  <span class="signal-brief-badge cricket">Signal Brief</span>
+                  <span class="age">4 sources · 6h · <button onclick="event.stopPropagation(); toggleLike(this)" style="border:none;background:none;cursor:pointer;font-size:13px;color:inherit;padding:0 2px;">♡</button></span>
+                </div>
+                <div class="head">India confirm playing XI for 3rd ODI</div>
+                <div class="exc">Rishabh Pant returns to the starting lineup; team management finalises bowling combination for the decider.</div>
+                <div class="read">Tap to read →</div>
+              </div>
+
+              <div class="news-card" data-cat="football" onclick="goTo(&#39;detail&#39;)">
+                <div class="pub-row">
+                  <span class="signal-brief-badge">Signal Brief</span>
+                  <span class="age">3 sources · 8h · <button onclick="event.stopPropagation(); toggleLike(this)" style="border:none;background:none;cursor:pointer;font-size:13px;color:inherit;padding:0 2px;">♡</button></span>
+                </div>
+                <div class="head">AIFF announces 25-man squad for friendlies</div>
+                <div class="exc">Sunil Chhetri to lead India in upcoming matches against Bahrain and UAE.</div>
+                <div class="read">Tap to read →</div>
+              </div>
+
+              <!-- 피드 하단 라벨 — "Related articles" (Section 4.5 권고) -->
+              <div class="feed-foot">— Related articles —</div>
+            </div>
+          </div>
+          <nav class="tabbar">
+            <button onclick="goTo(&#39;home&#39;)"><span class="icon">⌂</span>HOME</button>
+            <button class="active" onclick="goTo(&#39;news&#39;)"><span class="icon">▤</span>News</button>
+            <button onclick="goTo(&#39;picks&#39;)"><span class="icon">◎</span>Picks</button>
+            <button onclick="goTo(&#39;points&#39;)"><span class="icon">◇</span>Points</button>
+            <button onclick="goTo(&#39;rewards&#39;)"><span class="icon">▣</span>Rewards</button>
+          </nav>
+        </section>
+
+        <!-- ============= 03. News Detail ============= -->
+        <section class="screen" id="screen-detail">
+          <div class="statusbar">
+            <span>9:43</span>
+            <div class="indicators"><span>●●●</span><span class="batt"></span></div>
+          </div>
+          <div class="detail-header">
+            <button class="back" onclick="goTo(&#39;news&#39;)">← Cricket</button>
+            <button class="pub-link" onclick="toggleAction(this, &#39;saved&#39;)">🔖 Save</button>
+          </div>
+          <div class="scroll-area" style="padding-top: 0;">
+            <div class="pub-image">PUBLISHER IMAGE  ·  Cricket</div>
+
+            <!-- Signal Brief 배지 (AI Summary 대체) -->
+            <div style="padding: 0 4px; margin-bottom: 8px;">
+              <span class="signal-brief-badge cricket">Signal Brief</span>
+              <span style="font-size: 11px; color: var(--ink-mute); margin-left: 8px;">2시간 전 · Cricket</span>
+            </div>
+
+            <h1 class="article-title">
+              Rohit Sharma set to return for England ODIs after hamstring recovery
+            </h1>
+
+            <!-- AI Synthesis 본문 — 다단락 prose -->
+            <div class="synthesis-body">
+              <p>India captain Rohit Sharma is expected to be named in the ODI squad for the upcoming England series following his recovery from a hamstring injury sustained during the West Indies Test series.</p>
+
+              <p>The BCCI selection committee is scheduled to meet on Friday in Mumbai to finalise the 15-member squad for the three-match series, with the opener slated for March 4th in Manchester. Senior team management has reportedly cleared Rohit after a series of fitness assessments at the National Cricket Academy in Bengaluru this week.</p>
+
+              <p>His return is significant for India's middle-order stability, particularly given the team's recent struggles in white-ball cricket abroad. The selection committee is also expected to address concerns around the fast-bowling rotation, with Jasprit Bumrah's workload management remaining a key discussion point.</p>
+
+              <p>If confirmed, this would mark Rohit's first ODI appearance since September. The squad announcement is expected late Friday evening following the committee meeting.</p>
+            </div>
+
+            <!-- Sources 카드 (Hybrid 구조 — Model B 수준 attribution) -->
+            <div class="sources-block">
+              <div class="sb-header">
+                <span class="sb-title">Sources</span>
+                <span class="sb-count">3 articles synthesised</span>
+              </div>
+              <div class="sb-list">
+                <div class="source-item" onclick="openHandoff()">
+                  <div class="src-logo" style="background: #C8472D;">EC</div>
+                  <div class="src-body">
+                    <div class="src-pub">ESPN Cricinfo</div>
+                    <div class="src-headline">"Rohit nears return ahead of England ODI series"</div>
+                  </div>
+                  <div class="src-arrow">↗</div>
+                </div>
+                <div class="source-item" onclick="openHandoff()">
+                  <div class="src-logo" style="background: #2E5BBB;">TOI</div>
+                  <div class="src-body">
+                    <div class="src-pub">Times of India</div>
+                    <div class="src-headline">"BCCI set to name Rohit in ODI squad, says selection source"</div>
+                  </div>
+                  <div class="src-arrow">↗</div>
+                </div>
+                <div class="source-item" onclick="openHandoff()">
+                  <div class="src-logo" style="background: #2E7D5A;">CB</div>
+                  <div class="src-body">
+                    <div class="src-pub">Cricbuzz</div>
+                    <div class="src-headline">"England ODI: selection committee to meet this Friday"</div>
+                  </div>
+                  <div class="src-arrow">↗</div>
+                </div>
+              </div>
+              <div class="sb-foot">
+                Synthesised by Signal · Original articles available on publisher sites.
+              </div>
+            </div>
+
+            <!-- 액션 -->
+            <div class="action-row">
+              <button onclick="toggleAction(this, &#39;liked&#39;)">♡  좋아요</button>
+              <button onclick="toggleAction(this, &#39;saved&#39;)">🔖  스크랩</button>
+              <button>💬  댓글 12</button>
+            </div>
+
+            <!-- Related Poll — 법률 검토 4.2, 4.6 권고 디자인 -->
+            <div class="related-poll">
+              <div class="rp-label">Related Poll</div>
+              <div class="rp-q">Will Rohit Sharma score 50+ runs in the 1st ODI vs England?</div>
+              <div class="rp-options">
+                <div class="rp-opt">
+                  <div class="rp-fill" style="width: 64%;"></div>
+                  <span class="rp-name">Yes</span>
+                  <span class="rp-pct">64%</span>
+                </div>
+                <div class="rp-opt">
+                  <div class="rp-fill" style="width: 36%;"></div>
+                  <span class="rp-name">No</span>
+                  <span class="rp-pct">36%</span>
+                </div>
+              </div>
+              <div class="rp-meta">
+                <span class="participants">👥 4,128 community responses</span>
+                <span class="rp-cta">Tap to vote →</span>
+              </div>
+            </div>
+            <div class="related-poll-note">
+              Community sentiment · No stake required to vote.
+            </div>
+
+            <!-- 댓글 -->
+            <div class="comments-section">
+              <h4>💬 Comments  <span style="color: var(--ink-mute); font-size: 12px; font-weight: 400;">(12)</span></h4>
+              <div class="comment">
+                <div class="author">@cricketfan_91 <span class="time">· 1시간 전</span></div>
+                <div class="text">좋은 소식이네요. 빨리 복귀했으면.</div>
+              </div>
+              <div class="comment">
+                <div class="author">@mi_diehard <span class="time">· 2시간 전</span></div>
+                <div class="text">1차 ODI 컨디션이 걱정되긴 함</div>
+              </div>
+              <div class="comment">
+                <div class="author">@indian_xi <span class="time">· 3시간 전</span></div>
+                <div class="text">선수 영입보다 컨디션 관리가 우선...</div>
+              </div>
+              <div class="comment-input">댓글 작성하기...</div>
+            </div>
+          </div>
+          <nav class="tabbar">
+            <button onclick="goTo(&#39;home&#39;)"><span class="icon">⌂</span>HOME</button>
+            <button class="active" onclick="goTo(&#39;news&#39;)"><span class="icon">▤</span>News</button>
+            <button onclick="goTo(&#39;picks&#39;)"><span class="icon">◎</span>Picks</button>
+            <button onclick="goTo(&#39;points&#39;)"><span class="icon">◇</span>Points</button>
+            <button onclick="goTo(&#39;rewards&#39;)"><span class="icon">▣</span>Rewards</button>
+          </nav>
+        </section>
+
+        <!-- ============= 04. Picks ============= -->
+        <section class="screen" id="screen-picks">
+          <div class="statusbar">
+            <span>9:44</span>
+            <div class="indicators"><span>●●●</span><span class="batt"></span></div>
+          </div>
+          <div class="scroll-area">
+            <div class="brand-row">
+              <div class="logo" style="font-size: 22px;">Picks</div>
+              <div class="util">
+                <button onclick="goTo(&#39;notif&#39;)">🔔</button>
+                <button>👤</button>
+              </div>
+            </div>
+
+            <!-- 하위 탭 -->
+            <div class="subtabs">
+              <button class="active" data-subtab="browse">Browse</button>
+              <button data-subtab="mypicks">My Picks</button>
+              <button data-subtab="rank">Rank</button>
+            </div>
+
+            <!-- ===== Sub: Browse ===== -->
+            <div class="subtab-content" data-content="browse">
+
+              <!-- 다크 챌린지 헤더 카드 -->
+              <div class="browse-hero">
+                <span class="try-pill">TRY</span>
+                <div class="content">
+                  <div class="label-sm">About Challenges</div>
+                  <div class="head">Don't just watch.<br>₹50 Lakh reward pool awaits.</div>
+                </div>
+              </div>
+
+              <div class="sort-toggle" style="margin-bottom: 10px;">
+                <button class="active">Trending</button>
+                <button>Active</button>
+              </div>
+
+              <!-- 픽 카드 (라인 게이지) -->
+              <div class="pick-card-line">
+                <div class="top-meta">
+                  <span>IPL 2026 | February 16, 1:00PM</span>
+                  <span class="timer">⏱ 00:05:17</span>
+                </div>
+                <div class="head-row">
+                  <div class="team-logo"></div>
+                  <div class="title">Mumbai Indians vs Sunrisers Hyderabad</div>
+                </div>
+                <div class="line-opt">
+                  <div class="dot-icon" style="background: var(--blue);">M</div>
+                  <div class="opt-body">
+                    <div class="opt-name">Mumbai Indians</div>
+                    <div class="opt-bar"><div class="fill" style="width: 54%; background: var(--blue);"></div></div>
+                  </div>
+                  <div class="opt-odds">1.34x</div>
+                </div>
+                <div class="line-opt">
+                  <div class="dot-icon" style="background: var(--amber);">S</div>
+                  <div class="opt-body">
+                    <div class="opt-name">Sunrisers Hyderabad</div>
+                    <div class="opt-bar"><div class="fill" style="width: 46%; background: var(--amber);"></div></div>
+                  </div>
+                  <div class="opt-odds">1.34x</div>
+                </div>
+              </div>
+
+              <div class="pick-card-line">
+                <div class="top-meta">
+                  <span>IPL 2026 | February 16, 1:00PM</span>
+                  <span class="timer">⏱ 00:05:17</span>
+                </div>
+                <div class="head-row">
+                  <div class="team-logo"></div>
+                  <div class="title">Virat Kohli 50+ runs?</div>
+                </div>
+                <div class="line-opt">
+                  <div class="dot-icon" style="background: var(--blue);">Y</div>
+                  <div class="opt-body">
+                    <div class="opt-name">Yes</div>
+                    <div class="opt-bar"><div class="fill" style="width: 62%; background: var(--blue);"></div></div>
+                  </div>
+                  <div class="opt-odds">1.34x</div>
+                </div>
+                <div class="line-opt">
+                  <div class="dot-icon" style="background: var(--accent);">N</div>
+                  <div class="opt-body">
+                    <div class="opt-name">No</div>
+                    <div class="opt-bar"><div class="fill" style="width: 38%; background: var(--accent);"></div></div>
+                  </div>
+                  <div class="opt-odds">1.34x</div>
+                </div>
+              </div>
+
+              <!-- Multi-option 픽 -->
+              <div class="multi-pick-card">
+                <div class="top-meta">
+                  <span>IPL 2026 | February 16, 1:00PM</span>
+                </div>
+                <div class="head-row" style="margin-bottom: 0;">
+                  <div class="team-logo"></div>
+                  <div class="title">Who is the winner of 2026 IPL?</div>
+                </div>
+                <div class="opts-preview">
+                  <div class="mini-avatar" style="background: var(--blue);"></div>
+                  <div class="mini-avatar" style="background: var(--accent);"></div>
+                  <div class="mini-avatar" style="background: var(--amber);"></div>
+                  <div class="mini-avatar" style="background: var(--green);"></div>
+                  <div class="opts-count">+7  ·  10 options</div>
+                </div>
+                <button class="make-pick-btn">Make Pick</button>
+              </div>
+
+              <!-- Rewards 알림 토스트 -->
+              <div class="rewards-toast">
+                <span><span class="gift-icon">🎁</span> Rewards now available!</span>
+                <span style="font-size: 14px;">→</span>
+              </div>
+
+            </div>
+
+            <!-- ===== Sub: My Picks ===== -->
+            <div class="subtab-content" data-content="mypicks" style="display: none;">
+
+              <!-- Active/Won/Lost 통계 -->
+              <div class="my-picks-stats">
+                <div class="stat">
+                  <div class="l"><span class="icon active"></span>Active</div>
+                  <div class="v">8</div>
+                </div>
+                <div class="stat">
+                  <div class="l"><span class="icon won"></span>Won</div>
+                  <div class="v">1</div>
+                </div>
+                <div class="stat">
+                  <div class="l"><span class="icon lost"></span>Lost</div>
+                  <div class="v">3</div>
+                </div>
+              </div>
+
+              <!-- Winning percentage 다크 카드 -->
+              <div class="winning-card">
+                <div class="lbl">Winning percentage</div>
+                <div class="val">25%</div>
+              </div>
+
+              <!-- All / Active / Resolved 필터 -->
+              <div class="filter-row">
+                <button class="active">All</button>
+                <button>Active</button>
+                <button>Resolved</button>
+              </div>
+
+              <!-- 미공개 (Tap to Reveal) -->
+              <div class="my-pick-card">
+                <div class="row1">
+                  <span>IPL 2026 | February 16, 1:00PM</span>
+                  <span>•••</span>
+                </div>
+                <div class="head-row">
+                  <div class="team-logo"></div>
+                  <div class="title">Mumbai Indians vs Sunrisers Hyderabad</div>
+                </div>
+                <div class="selected">
+                  <div class="mini-logo" style="background: var(--blue);"></div>
+                  Mumbai Indians at 54%
+                </div>
+                <button class="reveal-btn">⊕  Tap to Reveal</button>
+              </div>
+
+              <!-- 결과 대기중 -->
+              <div class="my-pick-card">
+                <div class="row1">
+                  <span>IPL 2026 | February 16, 1:00PM</span>
+                  <span class="pts">+ 0:05:17</span>
+                </div>
+                <div class="head-row">
+                  <div class="team-logo"></div>
+                  <div class="title">Mumbai Indians vs Sunrisers Hyderabad</div>
+                </div>
+                <div class="selected">
+                  <div class="mini-logo" style="background: var(--blue);"></div>
+                  Mumbai Indians at 54%
+                </div>
+                <div class="result-row">
+                  <div class="cell">
+                    <div class="ll">Points</div>
+                    <div class="vv">1,000 RP</div>
+                  </div>
+                  <div class="cell">
+                    <div class="ll">Confidence</div>
+                    <div class="vv">75%</div>
+                  </div>
+                  <div class="cell pending">
+                    <div class="ll">Result</div>
+                    <div class="vv">⌛ Pending</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="my-pick-card">
+                <div class="row1">
+                  <span>IPL 2026 | February 16, 1:00PM</span>
+                  <span class="pts">+ 0:05:17</span>
+                </div>
+                <div class="head-row">
+                  <div class="team-logo"></div>
+                  <div class="title">Mumbai Indians vs Sunrisers Hyderabad</div>
+                </div>
+                <div class="selected">
+                  <div class="mini-logo" style="background: var(--blue);"></div>
+                  Mumbai Indians at 54%
+                </div>
+                <div class="result-row">
+                  <div class="cell">
+                    <div class="ll">Points</div>
+                    <div class="vv">1,000 RP</div>
+                  </div>
+                  <div class="cell">
+                    <div class="ll">Confidence</div>
+                    <div class="vv">75%</div>
+                  </div>
+                  <div class="cell pending">
+                    <div class="ll">Result</div>
+                    <div class="vv">⌛ Pending</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- ===== Sub: Rank ===== -->
+            <div class="subtab-content" data-content="rank" style="display: none;">
+
+              <!-- Weekly Challenge (진행중) -->
+              <div class="rank-card">
+                <div class="week-info">
+                  <span>Week 2 | April 13 - April 20</span>
+                  <span class="timer">30,000<br><small>11:59:59</small></span>
+                </div>
+                <div class="badge-icon weekly">💎</div>
+                <div class="ch-title">Weekly Challenge</div>
+                <div class="ch-desc">Chance to win from ₹500,000 reward pool!</div>
+                <div class="ch-info">
+                  <div class="item">
+                    <div class="ll">1st reward</div>
+                    <div class="vv"><span class="ic">🏆</span>₹50,000</div>
+                  </div>
+                  <div class="item">
+                    <div class="ll">Participants</div>
+                    <div class="vv"><span class="ic">👥</span>+18,128 joined</div>
+                  </div>
+                </div>
+                <button class="join-btn">JOIN</button>
+              </div>
+
+              <!-- Season Championship -->
+              <div class="rank-card">
+                <div class="week-info">
+                  <span>Season | March 30 - May 31</span>
+                </div>
+                <div class="badge-icon season">⭐</div>
+                <div class="ch-title">Season Championship</div>
+                <div class="ch-desc">The MVP will win ₹100,000! Can't miss that.</div>
+                <div class="ch-info">
+                  <div class="item">
+                    <div class="ll">1st reward</div>
+                    <div class="vv"><span class="ic">🏆</span>₹100,000</div>
+                  </div>
+                  <div class="item">
+                    <div class="ll">You are</div>
+                    <div class="vv" style="color: var(--accent);">#2,301!</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ended Weekly Challenge -->
+              <div class="rank-card">
+                <div class="week-info">
+                  <span>Week 1 | March 30 - April 12</span>
+                  <span class="ended">Ended</span>
+                </div>
+                <div class="badge-icon weekly" style="opacity: 0.6;">💎</div>
+                <div class="ch-title">Weekly Challenge</div>
+                <div class="ch-desc">Chance to win from ₹500,000 reward pool!</div>
+                <button class="results-btn">View Results</button>
+              </div>
+
+              <!-- How it works -->
+              <div style="background: var(--cream); border-radius: 12px; padding: 14px; margin-top: 10px;">
+                <div style="font-size: 12px; font-weight: 700; margin-bottom: 8px;">How challenges work?</div>
+                <div style="font-size: 11px; color: var(--ink-soft); line-height: 1.55;">
+                  <b>Weekly Challenge</b> — compete for weekly rewards with rankings resetting every week.<br><br>
+                  <b>Season Championship</b> — compete for the top reward across the entire IPL season.<br><br>
+                  Points(RP) 70% + event participation 20% + prediction accuracy 10%.<br><br>
+                  Top 1,000 earn rewards in both challenges. The higher you rank, the bigger the rewards.
+                </div>
+                <div style="font-size: 10px; color: var(--ink-mute); margin-top: 10px; text-decoration: underline; cursor: pointer;">
+                  Challenges terms and notice
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+          <nav class="tabbar">
+            <button onclick="goTo(&#39;home&#39;)"><span class="icon">⌂</span>HOME</button>
+            <button onclick="goTo(&#39;news&#39;)"><span class="icon">▤</span>News</button>
+            <button class="active" onclick="goTo(&#39;picks&#39;)"><span class="icon">◎</span>Picks</button>
+            <button onclick="goTo(&#39;points&#39;)"><span class="icon">◇</span>Points</button>
+            <button onclick="goTo(&#39;rewards&#39;)"><span class="icon">▣</span>Rewards</button>
+          </nav>
+        </section>
+
+        <!-- ============= 05. Points ============= -->
+        <section class="screen active" id="screen-points">
+          <div class="statusbar">
+            <span>9:45</span>
+            <div class="indicators"><span>●●●</span><span class="batt"></span></div>
+          </div>
+          <div class="scroll-area">
+            <div class="brand-row">
+              <div class="logo" style="font-size: 22px;">My Points</div>
+              <div class="util">
+                <button onclick="goTo(&#39;notif&#39;)">🔔</button>
+                <button>👤</button>
+              </div>
+            </div>
+
+            <!-- 잔액 카드 (파랑 코인) -->
+            <div class="points-balance">
+              <div class="coin"></div>
+              <div class="info">
+                <div class="l">My points</div>
+                <div class="v">60,000</div>
+              </div>
+            </div>
+
+            <!-- 3분할 -->
+            <div class="points-3split">
+              <div class="it">
+                <div class="l">Last week</div>
+                <div class="v gain">+1,000 RP</div>
+              </div>
+              <div class="it">
+                <div class="l">This week</div>
+                <div class="v gain">+29,000 RP</div>
+              </div>
+              <div class="it">
+                <div class="l">Season</div>
+                <div class="v">60,000 RP</div>
+              </div>
+            </div>
+
+            <!-- How point system works -->
+            <div class="info-link">
+              <span>How point system works?</span>
+              <span class="info-i">ⓘ</span>
+            </div>
+
+            <!-- Daily card draw (보라 일러스트) -->
+            <div class="draw-illust-card">
+              <div class="illust">
+                <div class="card1"></div>
+                <div class="card2"></div>
+              </div>
+              <div class="title">Daily card draw</div>
+              <div class="sub">Draw an exclusive IPL player card<br><span style="color: var(--purple); font-weight: 600;">+50 RP today</span></div>
+              <button class="draw-btn-dark">Draw Card</button>
+            </div>
+
+            <!-- Refer & Earn -->
+            <div class="refer-card">
+              <div class="head-line">
+                <div class="star-ico">★</div>
+                <div class="label">Refer &amp; Earn</div>
+                <span class="info-i" style="width:14px;height:14px;border-radius:50%;border:1px solid var(--ink-mute);display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:var(--ink-mute);">ⓘ</span>
+              </div>
+              <div class="sub">Invite and get bonus points!</div>
+              <div class="code-box">
+                <span style="font-size: 10px; color: var(--ink-mute);">My referral code</span>
+                <span class="code">RIGHE1072</span>
+                <span class="copy">⎘</span>
+              </div>
+            </div>
+
+            <!-- Reward box -->
+            <div class="reward-box-card">
+              <div class="left-side">
+                <div class="box-ico">📦</div>
+                <div>
+                  <div class="title">Reward box</div>
+                  <div class="sub">5 boxes available!</div>
+                </div>
+              </div>
+              <button class="open-btn">Open</button>
+            </div>
+
+            <!-- 히스토리 -->
+            <div class="hist-day">Today, January 7</div>
+
+            <div class="hist-item-iconed">
+              <div class="h-ico trophy">🏆</div>
+              <div class="h-body">
+                <div class="h-title">Won prediction</div>
+                <div class="h-desc">Will Virat Kohli score 201?</div>
+              </div>
+              <div class="h-amt">+2,830 RP</div>
+            </div>
+
+            <div class="hist-item-iconed">
+              <div class="h-ico box">📦</div>
+              <div class="h-body">
+                <div class="h-title">Reward box</div>
+                <div class="h-desc">Opened a bronze box</div>
+              </div>
+              <div class="h-amt">+5,000 RP</div>
+            </div>
+
+            <div class="hist-item-iconed">
+              <div class="h-ico card">🎴</div>
+              <div class="h-body">
+                <div class="h-title">Daily card draw</div>
+                <div class="h-desc">Pulled a bronze card</div>
+              </div>
+              <div class="h-amt">+500 RP</div>
+            </div>
+
+            <div class="hist-day">January 5</div>
+
+            <div class="hist-item-iconed">
+              <div class="h-ico medal">🏅</div>
+              <div class="h-body">
+                <div class="h-title">Welcome bonus</div>
+                <div class="h-desc">Joined Redrob Signal</div>
+              </div>
+              <div class="h-amt">+30,000 RP</div>
+            </div>
+
+          </div>
+          <nav class="tabbar">
+            <button onclick="goTo(&#39;home&#39;)"><span class="icon">⌂</span>HOME</button>
+            <button onclick="goTo(&#39;news&#39;)"><span class="icon">▤</span>News</button>
+            <button onclick="goTo(&#39;picks&#39;)"><span class="icon">◎</span>Picks</button>
+            <button class="active" onclick="goTo(&#39;points&#39;)"><span class="icon">◇</span>Points</button>
+            <button onclick="goTo(&#39;rewards&#39;)"><span class="icon">▣</span>Rewards</button>
+          </nav>
+        </section>
+
+        <!-- ============= 06. Rewards ============= -->
+        <section class="screen" id="screen-rewards">
+          <div class="statusbar">
+            <span>9:46</span>
+            <div class="indicators"><span>●●●</span><span class="batt"></span></div>
+          </div>
+          <div class="scroll-area">
+            <div class="brand-row">
+              <div class="logo" style="font-size: 22px;">Rewards</div>
+              <div class="util">
+                <button>👤</button>
+              </div>
+            </div>
+
+            <!-- PAN 인증 배너 -->
+            <div class="pan-banner">
+              <div class="info">
+                <div class="title">Add PAN</div>
+                <div class="desc">Reward redemption must require PAN verification.</div>
+              </div>
+              <span class="chev" style="width:16px;height:16px;border:1px solid #B96900;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;line-height:1;">ⓘ</span>
+            </div>
+
+            <!-- 잔액 카드 (노란 코인) -->
+            <div class="rewards-balance-card">
+              <div class="head-line">
+                <div class="coin-gold"></div>
+                <div class="info">
+                  <div class="lbl">Total balance</div>
+                  <div class="val">₹250.00</div>
+                </div>
+              </div>
+              <div class="tri">
+                <div class="item">
+                  <div class="l">Total earned</div>
+                  <div class="v">₹250</div>
+                </div>
+                <div class="item">
+                  <div class="l">Processing</div>
+                  <div class="v">₹200</div>
+                </div>
+                <div class="item">
+                  <div class="l">Claimed</div>
+                  <div class="v">₹100</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- How do I claim my rewards -->
+            <div class="info-link" style="margin-top: -4px;">
+              <span>How do I claim my rewards?</span>
+              <span class="info-i">ⓘ</span>
+            </div>
+
+            <!-- Claim Rewards 섹션 -->
+            <div class="claim-section">
+              <div class="head-row">
+                <div class="gift-ico">🎁</div>
+                <div class="text">
+                  <div class="t">Claim rewards</div>
+                  <div class="s">Explore the rewards you can claim!</div>
+                </div>
+              </div>
+              <div class="partners-row">
+                <div class="partner-tile">
+                  <div class="icon-square amazon">a</div>
+                  <div class="pname">Amazon</div>
+                </div>
+                <div class="partner-tile">
+                  <div class="icon-square flipkart">f</div>
+                  <div class="pname">Flipkart</div>
+                </div>
+                <div class="partner-tile">
+                  <div class="icon-square swiggy">S</div>
+                  <div class="pname">Swiggy</div>
+                </div>
+                <div class="partner-tile">
+                  <div class="icon-square zepto">Z</div>
+                  <div class="pname">Zepto</div>
+                </div>
+                <div class="partner-tile">
+                  <div class="icon-square phonepe">P</div>
+                  <div class="pname">PhonePe</div>
+                </div>
+              </div>
+              <button class="browse-more-btn">Browse More</button>
+            </div>
+
+            <!-- Earned / Claimed 토글 -->
+            <div class="rewards-tab-toggle">
+              <button class="active">Earned</button>
+              <button>Claimed</button>
+            </div>
+
+            <!-- 히스토리 -->
+            <div class="hist-day">Today, April 26</div>
+
+            <div class="reward-hist-item">
+              <div class="rh-ico trophy">🏆</div>
+              <div class="rh-body">
+                <div class="rh-title">Week 1 challenge</div>
+                <div class="rh-desc">Ranked #201</div>
+              </div>
+              <div class="rh-right">
+                <div class="rh-chip">Tax processing</div>
+                <div class="rh-amt">+₹200</div>
+              </div>
+            </div>
+
+            <div class="reward-hist-item" style="background: var(--cream); border-radius: 8px; border-bottom: none; padding: 8px 10px; margin: -2px 4px 0 4px;">
+              <div style="font-size: 10px; color: var(--ink-soft); flex: 1;">What you'll receive</div>
+              <div style="font-family: var(--font-display); font-size: 14px; font-weight: 700;">₹140 ›</div>
+            </div>
+
+            <div class="reward-hist-item" style="margin-top: 8px;">
+              <div class="rh-ico star">★</div>
+              <div class="rh-body">
+                <div class="rh-title">Refer &amp; Earn</div>
+                <div class="rh-desc">CricketKing123 has completed mission</div>
+              </div>
+              <div class="rh-right">
+                <div class="rh-amt">+₹20</div>
+              </div>
+            </div>
+
+            <div class="hist-day">January 5</div>
+
+            <div class="reward-hist-item">
+              <div class="rh-ico star">★</div>
+              <div class="rh-body">
+                <div class="rh-title">Refer &amp; Earn</div>
+                <div class="rh-desc">CricketKing123 has joined</div>
+              </div>
+              <div class="rh-right">
+                <div class="rh-amt">+₹20</div>
+              </div>
+            </div>
+
+            <div class="reward-hist-item">
+              <div class="rh-ico medal">🏅</div>
+              <div class="rh-body">
+                <div class="rh-title">Welcome bonus</div>
+                <div class="rh-desc">Joined Redrob Signal</div>
+              </div>
+              <div class="rh-right">
+                <div class="rh-amt">+₹10</div>
+              </div>
+            </div>
+
+          </div>
+          <nav class="tabbar">
+            <button onclick="goTo(&#39;home&#39;)"><span class="icon">⌂</span>HOME</button>
+            <button onclick="goTo(&#39;news&#39;)"><span class="icon">▤</span>News</button>
+            <button onclick="goTo(&#39;picks&#39;)"><span class="icon">◎</span>Picks</button>
+            <button onclick="goTo(&#39;points&#39;)"><span class="icon">◇</span>Points</button>
+            <button class="active" onclick="goTo(&#39;rewards&#39;)"><span class="icon">▣</span>Rewards</button>
+          </nav>
+        </section>
+
+        <!-- ============= 07. Notifications ============= -->
+        <section class="screen" id="screen-notif">
+          <div class="statusbar">
+            <span>9:55</span>
+            <div class="indicators"><span>●●●</span><span class="batt"></span></div>
+          </div>
+          <div class="scroll-area">
+            <div class="brand-row">
+              <div class="logo">Redrob <span>Signal</span></div>
+              <div class="util">
+                <button>⚙</button>
+              </div>
+            </div>
+
+            <div class="notif-toggle">
+              <button class="active">All</button>
+              <button>Unread</button>
+            </div>
+
+            <div class="section-label">TODAY</div>
+
+            <div class="notif-item" onclick="goTo(&#39;detail&#39;)">
+              <span class="dot-color news"></span>
+              <div class="body">
+                <div class="head">ESPN Cricinfo:</div>
+                <div class="text">Rohit Sharma set to return for England</div>
+              </div>
+              <span class="time">2h</span>
+            </div>
+
+            <div class="notif-item" onclick="goTo(&#39;picks&#39;)">
+              <span class="dot-color pick"></span>
+              <div class="body">
+                <div class="head">Prediction settled:</div>
+                <div class="text">PKL prediction won — +₹240</div>
+              </div>
+              <span class="time">4h</span>
+            </div>
+
+            <div class="notif-item" onclick="goTo(&#39;home&#39;)">
+              <span class="dot-color match"></span>
+              <div class="body">
+                <div class="head">Match alert:</div>
+                <div class="text">IND vs ENG ODI 1 starts in 2 hours</div>
+              </div>
+              <span class="time">5h</span>
+            </div>
+
+            <div class="section-label">YESTERDAY</div>
+
+            <div class="notif-item read">
+              <span class="dot-color read-dot"></span>
+              <div class="body">
+                <div class="head">Hindustan Times:</div>
+                <div class="text">PKL S13 auction complete results</div>
+              </div>
+              <span class="time">1d</span>
+            </div>
+
+            <div class="notif-item read">
+              <span class="dot-color read-dot"></span>
+              <div class="body">
+                <div class="head">Prediction closes:</div>
+                <div class="text">ISL final — place before 7pm</div>
+              </div>
+              <span class="time">1d</span>
+            </div>
+
+            <div class="notif-item read">
+              <span class="dot-color read-dot"></span>
+              <div class="body">
+                <div class="head">Weekly results:</div>
+                <div class="text">You ranked #142 this week</div>
+              </div>
+              <span class="time">1d</span>
+            </div>
+          </div>
+          <nav class="tabbar">
+            <button onclick="goTo(&#39;home&#39;)"><span class="icon">⌂</span>HOME</button>
+            <button onclick="goTo(&#39;news&#39;)"><span class="icon">▤</span>News</button>
+            <button onclick="goTo(&#39;picks&#39;)"><span class="icon">◎</span>Picks</button>
+            <button onclick="goTo(&#39;points&#39;)"><span class="icon">◇</span>Points</button>
+            <button onclick="goTo(&#39;rewards&#39;)"><span class="icon">▣</span>Rewards</button>
+          </nav>
+        </section>
+
+      </div>
+    </div>
+    <div class="phone-label">
+      Redrob <em>Signal</em>
+      <span class="no" id="phone-label-no">SCREEN 05 — POINTS</span>
+    </div>
+  </div>
+
+  <!-- ============================================
+       RIGHT: 디자인 노트 (화면별)
+       ============================================ -->
+  <aside class="right-panel">
+    <div class="right-title">Design Notes ·  화면별 메모</div>
+
+    <!-- HOME -->
+    <div class="note-screen" data-for="home">
+      <div class="note-block">
+        <h5>Hybrid 구조 적용</h5>
+        <p>법률 검토 결과 본문 = Model A (AI Synthesis), Entertainment = Model B (Outlink). 종목 퀵에 Entertainment가 들어간 이유.</p>
+      </div>
+      <div class="note-block">
+        <h5>종목 퀵</h5>
+        <p>Cricket · Football · Entertainment. Kabaddi 등 다른 sports는 News 탭 카테고리 칩에서 접근. Entertainment는 Model B 운영 (저작권 risk 차이).</p>
+      </div>
+      <div class="note-block warn">
+        <h5>뉴스 + Related Poll 함께 배치</h5>
+        <p>법률 검토 4.1 권고 — 뉴스와 Poll의 동선 배치는 정합한 설계. 두 zone의 종착점이 모두 prediction(=poll) 행위가 되도록 IA 일관성 유지.</p>
+      </div>
+      <div class="note-block">
+        <h5>MY TEAM</h5>
+        <p>설정 안 됐을 때 → 설정 페이지. 설정 후 → 종목 필터된 News 탭 진입.</p>
+      </div>
+    </div>
+
+    <!-- News -->
+    <div class="note-screen" data-for="news">
+      <div class="note-block">
+        <h5>Signal Brief 배지</h5>
+        <p>"AI Summary" 대체. ANI vs OpenAI 소송 진행 중 publisher 주의 끌지 않도록 brand-led naming 사용 (5.2 권고). AI 사용 사실은 약관 + 별도 transparency 페이지에서 명시.</p>
+      </div>
+      <div class="note-block">
+        <h5>3+ sources 표기</h5>
+        <p>최소 3개 소스 기반 100% 재작성이 publishing pipeline hard rule. 카드에 "3 sources" 같은 source 개수 노출 → 사용자 신뢰 + fair dealing 방어 논리.</p>
+      </div>
+      <div class="note-block">
+        <h5>Entertainment 카드 (Model B)</h5>
+        <p>크림색 배경으로 시각 구분. 박스오피스 등은 fair dealing 방어가 sports만큼 강하지 않아 Model B 방식 — 헤드라인 + outlink만. 카드 클릭 → 핸드오프 시트.</p>
+      </div>
+      <div class="note-block">
+        <h5>카테고리 + Related articles</h5>
+        <p>피드 default = category browse view (4.3 권고). 피드 하단 "Related articles" 라벨, 본문 하단은 "Sources" 라벨로 구분 (4.5).</p>
+      </div>
+    </div>
+
+    <!-- Detail -->
+    <div class="note-screen" data-for="detail">
+      <div class="note-block">
+        <h5>AI Synthesis 본문</h5>
+        <p>3+ sources 기반 100% 재작성된 다단락 prose. "Signal Brief" 배지 단일 노출, 본문 자체는 AI 라벨 없음. Lead paragraph는 약간 강조 (가독성).</p>
+      </div>
+      <div class="note-block">
+        <h5>Sources 카드 (Hybrid 핵심)</h5>
+        <p>본문 하단에 publisher logo + 원문 title + outlink를 풍부하게 노출 (5.1, 4.5). 시각적 비중 강화 = fair dealing 방어 + publisher 관계 동시 확보.</p>
+      </div>
+      <div class="note-block warn">
+        <h5>Related Poll (4.2, 4.6 권고)</h5>
+        <p>"Predict" 단어 사용 안 함 → "Related Poll" / "Community sentiment". 결과는 percent (64% vs 36%), stake/reward 비노출. PROGA 2025 game-of-skill 방어.</p>
+      </div>
+      <div class="note-block">
+        <h5>Image policy</h5>
+        <p>본문 내 source thumbnail 사용 금지 (image copyright은 별도 risk). Publisher Image는 자체 라이브러리 또는 라이선스된 stock만 사용.</p>
+      </div>
+    </div>
+
+    <!-- Picks -->
+    <div class="note-screen" data-for="picks">
+      <div class="note-block">
+        <h5>희진 아이디어 그대로</h5>
+        <p>희진_idea.pdf의 Browse / My Picks / Rank 화면을 하위 탭으로 통합. 다크 보라 챌린지 카드, 라인 게이지 odds, Tap to Reveal 보라 outline 버튼 등 시각 언어 유지.</p>
+      </div>
+      <div class="note-block">
+        <h5>Browse</h5>
+        <p>다크 챌린지 헤더 ("About Challenges · ₹50 Lakh"), Trending/Active 토글, 라인 게이지 픽 카드, 멀티 옵션 카드, "Rewards now available!" 검정 토스트.</p>
+      </div>
+      <div class="note-block">
+        <h5>My Picks (하위 탭 클릭)</h5>
+        <p>Active/Won/Lost 통계, 보라 우주 그라데이션 Winning percentage 카드, All/Active/Resolved 필터, Tap to Reveal 카드 + Points·Confidence·Result 카드.</p>
+      </div>
+      <div class="note-block">
+        <h5>Rank (하위 탭 클릭)</h5>
+        <p>Weekly Challenge (보라 다이아몬드 + JOIN), Season Championship (노란 별 + 현재 순위), 종료 챌린지 (View Results), How challenges work 안내.</p>
+      </div>
+      <div class="note-block bad">
+        <h5>⛔ 뉴스 요소 부재</h5>
+        <p>전 sub-tab 어디에도 헤드라인·excerpt·"관련 기사 보기" CTA 없음.</p>
+      </div>
+    </div>
+
+    <!-- Points -->
+    <div class="note-screen active" data-for="points">
+      <div class="note-block">
+        <h5>희진 아이디어 그대로</h5>
+        <p>희진_idea.pdf 그대로. 파랑 코인 + 60,000, 보라 카드 일러스트의 Daily Card Draw, 보라 별 Refer &amp; Earn, 컬러 아이콘 히스토리.</p>
+      </div>
+      <div class="note-block">
+        <h5>적립 소스</h5>
+        <p>픽 적중 (🏆 초록) / 데일리 카드 (🎴 회색) / 리워드 박스 (📦 파랑) / 추천 (★ 보라) / 웰컴 (🏅 검정+금).</p>
+      </div>
+      <div class="note-block warn">
+        <h5>일일 카드 = 도박 아님</h5>
+        <p>무료 일일 1회 + 포인트로만 추가 뽑기. 현금 결제 카드 뽑기 = 도박법 위험 회피.</p>
+      </div>
+      <div class="note-block">
+        <h5>히스토리</h5>
+        <p>뉴스 클릭 적립 없음 (의도적). 픽 보상은 "Won prediction"으로 명시.</p>
+      </div>
+    </div>
+
+    <!-- Rewards -->
+    <div class="note-screen" data-for="rewards">
+      <div class="note-block">
+        <h5>희진 마지막 버전 그대로</h5>
+        <p>희진_idea.pdf의 Rewards 마지막 버전 디자인 적용. 노란 금색 코인, PAN 인증 카피, 5개 컬러풀 파트너 그리드, Earned/Claimed 토글, 컬러 아이콘 히스토리.</p>
+      </div>
+      <div class="note-block warn">
+        <h5>PAN 인증 게이트</h5>
+        <p>"Reward redemption must require PAN verification" 카피. ⓘ 클릭 시 안내 모달 (TODO).</p>
+      </div>
+      <div class="note-block">
+        <h5>파트너 5개 (희진 안)</h5>
+        <p>Amazon (검정) / Flipkart (노랑) / Swiggy (주황) / Zepto (보라) / PhonePe (보라). 컬러풀 정사각형 아이콘 그리드.</p>
+      </div>
+      <div class="note-block">
+        <h5>히스토리 아이콘</h5>
+        <p>🏆 초록 = 챌린지 보상 / ★ 보라 = Refer &amp; Earn / 🏅 검정+금 = 웰컴 보너스. Tax processing 칩 + "You'll receive" 세부 라인.</p>
+      </div>
+      <div class="note-block bad">
+        <h5>주(state)별 분리</h5>
+        <p>Tamil Nadu / Andhra Pradesh / Telangana 등 RMG 금지 주는 기능 제한.</p>
+      </div>
+    </div>
+
+    <!-- Notif -->
+    <div class="note-screen" data-for="notif">
+      <div class="note-block">
+        <h5>컬러 코딩</h5>
+        <p>🔴 빨강 = 뉴스 / 🟢 초록 = 픽 결과 / 🟠 앰버 = 매치 알림. 한눈에 식별 가능.</p>
+      </div>
+      <div class="note-block warn">
+        <h5>푸시 = Model B 수준 보수성</h5>
+        <p>법률 검토 5.3: 앱 외부 환경에서의 콘텐츠 reproduction은 fair dealing 방어가 가장 어려움. 헤드라인 + 카테고리 라벨만, 합성 본문 일체 미포함. 픽: "Settled: [결과] +₹X"만.</p>
+      </div>
+      <div class="note-block">
+        <h5>딥링크</h5>
+        <p>뉴스 알림 → News Detail (Signal Brief + Sources + Related Poll) / 픽 알림 → Picks 탭 / 매치 알림 → 홈.</p>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<script>
+  // ===== 화면 전환 =====
+  function goTo(name) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + name).classList.add('active');
+    // 좌측 nav 활성화
+    document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+    const navBtn = document.querySelector('.nav-link[data-screen="' + name + '"]');
+    if (navBtn) navBtn.classList.add('active');
+    // 우측 노트 전환
+    document.querySelectorAll('.note-screen').forEach(n => n.classList.remove('active'));
+    const note = document.querySelector('.note-screen[data-for="' + name + '"]');
+    if (note) note.classList.add('active');
+    // 라벨 변경
+    const labels = {
+      home: 'SCREEN 01 — HOME',
+      news: 'SCREEN 02 — NEWS',
+      detail: 'SCREEN 03 — NEWS DETAIL',
+      picks: 'SCREEN 04 — PICKS',
+      points: 'SCREEN 05 — POINTS',
+      rewards: 'SCREEN 06 — REWARDS',
+      notif: 'SCREEN 07 — NOTIFICATIONS',
+    };
+    document.getElementById('phone-label-no').textContent = labels[name] || '';
+    // 스크롤 위치 리셋
+    document.querySelectorAll('.scroll-area').forEach(s => s.scrollTop = 0);
+  }
+
+  // ===== 종목 → News 카테고리 이동 (핵심 변경) =====
+  function goToNewsCategory(cat) {
+    goTo('news');
+    // 칩 활성화
+    document.querySelectorAll('#news-chips .chip').forEach(c => c.classList.remove('active'));
+    const chip = document.querySelector('#news-chips .chip[data-cat="' + cat + '"]');
+    if (chip) chip.classList.add('active');
+    // 필터 적용
+    filterNews(cat);
+  }
+
+  function filterNews(cat) {
+    document.querySelectorAll('#news-list .news-card').forEach(card => {
+      if (cat === 'all' || cat === 'myteam') {
+        card.style.display = '';
+      } else {
+        card.style.display = (card.dataset.cat === cat) ? '' : 'none';
+      }
+    });
+  }
+
+  // News 칩 직접 클릭
+  document.querySelectorAll('#news-chips .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#news-chips .chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      filterNews(chip.dataset.cat);
+    });
+  });
+
+  // 좌측 nav 클릭
+  document.querySelectorAll('.nav-link').forEach(btn => {
+    btn.addEventListener('click', () => {
+      goTo(btn.dataset.screen);
+    });
+  });
+
+  // ===== Handoff 시트 =====
+  function openHandoff() {
+    document.getElementById('handoff').classList.add('active');
+  }
+  function closeHandoff() {
+    document.getElementById('handoff').classList.remove('active');
+  }
+  // 오버레이 바깥 클릭 시 닫기
+  document.getElementById('handoff').addEventListener('click', (e) => {
+    if (e.target.id === 'handoff') closeHandoff();
+  });
+
+  // ===== 액션 토글 (좋아요·스크랩) =====
+  function toggleAction(btn, cls) {
+    btn.classList.toggle(cls);
+    if (btn.classList.contains(cls)) {
+      if (cls === 'liked') btn.innerHTML = '♥  좋아요';
+      if (cls === 'saved') btn.innerHTML = '🔖  저장됨';
+    } else {
+      if (cls === 'liked') btn.innerHTML = '♡  좋아요';
+      if (cls === 'saved') btn.innerHTML = '🔖  스크랩';
+    }
+  }
+
+  function toggleLike(btn) {
+    if (btn.textContent === '♡') {
+      btn.textContent = '♥';
+      btn.style.color = 'var(--accent)';
+    } else {
+      btn.textContent = '♡';
+      btn.style.color = '';
+    }
+  }
+
+  // ===== Picks 하위 탭 =====
+  document.querySelectorAll('#screen-picks .subtabs button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#screen-picks .subtabs button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      const target = b.dataset.subtab;
+      document.querySelectorAll('#screen-picks .subtab-content').forEach(c => {
+        c.style.display = (c.dataset.content === target) ? '' : 'none';
+      });
+      // 스크롤 위로
+      document.querySelector('#screen-picks .scroll-area').scrollTop = 0;
+    });
+  });
+
+  // ===== 정렬 토글 =====
+  document.querySelectorAll('.sort-toggle').forEach(group => {
+    group.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        group.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+      });
+    });
+  });
+
+  // ===== Notif 토글 =====
+  document.querySelectorAll('.notif-toggle button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.notif-toggle button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+
+  // 키보드 단축키 (1-7)
+  document.addEventListener('keydown', (e) => {
+    const map = {'1':'home','2':'news','3':'detail','4':'picks','5':'points','6':'rewards','7':'notif'};
+    if (map[e.key]) goTo(map[e.key]);
+    if (e.key === 'Escape') closeHandoff();
+  });
+</script>
+
+
+
+</body></html>
